@@ -1,0 +1,62 @@
+name: vaultwarden
+services:
+  vaultwarden:
+    image: vaultwarden/server:1.36.0
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    network_mode: bridge
+    ports:
+    - target: 80
+      published: '10380'
+      protocol: tcp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/data
+      target: /data
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: WebUI HTTP Port
+      volumes:
+      - container: /data
+        description:
+          en_US: Vaultwarden data directory.
+    container_name: vaultwarden
+x-casaos:
+  id: crewdeck.vaultwarden
+  architectures:
+  - amd64
+  - arm
+  - arm64
+  main: vaultwarden
+  author: ZimaOS Team
+  category: Productivity
+  description:
+    en_US: Alternative implementation of the Bitwarden server API written in Rust and compatible with upstream Bitwarden clients*, perfect for self-hosted deployment where running the official resource-heavy
+      service might not be ideal.
+    es_ES: Vaultwarden guarda tus contraseñas cifradas en tu equipo y funciona con las apps y extensiones oficiales de Bitwarden. Para usarlo desde fuera de casa necesita HTTPS.
+  developer: Daniel García
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Vaultwarden/icon.svg
+  tagline:
+    en_US: A self-hosted Bitwarden server
+    es_ES: Gestor de contraseñas compatible con Bitwarden
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Vaultwarden/thumbnail.png
+  tips:
+    before_install:
+      es_ES: 'Las apps de Bitwarden exigen HTTPS. En casa funciona entrando por la web; para usarla desde el móvil o fuera de casa hace falta ponerla detrás de un proxy con certificado.
+
+        '
+  title:
+    en_US: Vaultwarden
+    es_ES: Vaultwarden
+  index: /
+  port_map: '10380'
+  version: 1.36.0
+  website: https://vaultwarden.net
+  repo: https://github.com/dani-garcia/vaultwarden
+  support: https://github.com/dani-garcia/vaultwarden/discussions
+  docs: https://github.com/dani-garcia/vaultwarden/wiki

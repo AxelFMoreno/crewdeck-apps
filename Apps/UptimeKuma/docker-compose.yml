@@ -1,0 +1,96 @@
+name: uptimekuma
+services:
+  uptimekuma:
+    image: louislam/uptime-kuma:2.4.0
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    network_mode: bridge
+    ports:
+    - target: 3001
+      published: '3001'
+      protocol: tcp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/app/data
+      target: /app/data
+    x-casaos:
+      ports:
+      - container: '3001'
+        description:
+          en_US: WebUI Port
+      volumes:
+      - container: /app/data
+        description:
+          en_US: Uptime Kuma data directory.
+    container_name: uptimekuma
+x-casaos:
+  id: crewdeck.uptimekuma
+  architectures:
+  - amd64
+  - arm64
+  - arm
+  main: uptimekuma
+  author: ZimaOS Team
+  category: Networking
+  description:
+    en_US: 'Uptime Kuma is a free, easy-to-use self-hosted monitoring tool designed for real-time tracking of network services and infrastructure, offering a modern interface and robust functionality. It
+      provides an intuitive Web dashboard for managing services, ideal for individual developers, home lab users, and small teams.
+
+
+      The tool''s core features include comprehensive monitoring and diverse notification channels. It monitors HTTP/HTTPS, TCP ports, DNS records, databases, Ping, and Steam game servers, with interactive
+      Ping charts visually displaying response times and status. Users can receive real-time alerts via Telegram, Discord, Slack, Email (SMTP), and over 95 other notification services. SSL certificate monitoring
+      checks certificate validity and expiration, aiding timely renewals.
+
+
+      It supports 20-second monitoring intervals for rapid downtime detection and offers multiple status pages to share real-time service status with customers. Proxy support enables remote access via Cloudflare,
+      Nginx, or similar services, enhancing flexibility. Two-factor authentication (2FA) and API keys bolster security, ensuring full user control over local data. The tool delivers an efficient monitoring
+      solution with intuitive operation and community support.
+
+
+      **Key Features:**
+
+      - Monitor HTTP/HTTPS, TCP, DNS, databases, and other services
+
+      - Notifications via Telegram, Discord, Slack, and over 95 other channels
+
+      - Interactive Ping charts displaying response times and status
+
+      - SSL certificate monitoring for validity and expiration
+
+      - 20-second monitoring intervals for rapid downtime detection
+
+      - Multiple status pages for sharing service status
+
+      - Proxy support compatible with Cloudflare, Nginx, and more
+
+      - Two-factor authentication (2FA) and API keys for enhanced security
+
+
+      **Learn More:**
+
+      - [Uptime Kuma Official Website](https://uptimekuma.org)
+
+      - [Uptime Kuma GitHub Repository](https://github.com/louislam/uptime-kuma)
+
+      '
+    es_ES: Uptime Kuma comprueba cada poco tus webs, servicios y equipos y te avisa (Telegram, correo y más) si alguno deja de responder.
+  developer: Louis Lam
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/UptimeKuma/icon.svg
+  tagline:
+    en_US: A fancy monitoring tool
+    es_ES: Vigila que tus webs y servicios estén en marcha
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/UptimeKuma/thumbnail.png
+  tips: {}
+  title:
+    en_US: Uptime Kuma
+    es_ES: Uptime Kuma
+  index: /
+  port_map: '3001'
+  version: 2.4.0
+  website: https://uptimekuma.org
+  repo: https://github.com/louislam/uptime-kuma
+  support: https://github.com/louislam/uptime-kuma/issues
+  docs: https://github.com/louislam/uptime-kuma/wiki

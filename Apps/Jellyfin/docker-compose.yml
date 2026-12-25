@@ -1,0 +1,120 @@
+name: jellyfin
+services:
+  jellyfin:
+    devices:
+    - /dev/dri:/dev/dri
+    environment:
+      PGID: $PGID
+      PUID: $PUID
+      TZ: $TZ
+    image: linuxserver/jellyfin:12.2ubu2604-ls53
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    network_mode: bridge
+    ports:
+    - target: 8096
+      published: '8097'
+      protocol: tcp
+    - target: 8920
+      published: '8921'
+      protocol: tcp
+    - target: 7359
+      published: '7359'
+      protocol: tcp
+    - target: 1900
+      published: '1901'
+      protocol: tcp
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/config
+      target: /config
+    - type: bind
+      source: /DATA/Media
+      target: /Media
+    x-casaos:
+      envs:
+      - container: TZ
+        description:
+          en_US: TimeZone
+      - container: PUID
+        description:
+          en_US: Run Jellyfin as specified uid.
+      - container: PGID
+        description:
+          en_US: Run Jellyfin as specified gid.
+      - container: JELLYFIN_PublishedServerUrl
+        description:
+          en_US: The autodiscovery response domain or IP address.
+      ports:
+      - container: '8096'
+        description:
+          en_US: WebUI HTTP Port
+      - container: '8920'
+        description:
+          en_US: WebUI HTTPS Port
+      - container: '7359'
+        description:
+          en_US: Jellyfin auto-discovery Port
+      - container: '1900'
+        description:
+          en_US: Jellyfin DLNA Port
+      volumes:
+      - container: /config
+        description:
+          en_US: Jellyfin config directory.
+      - container: /Media
+        description:
+          en_US: Jellyfin Media directory.
+      - container: /opt/vc/lib
+        description:
+          en_US: OpenMax libs
+    container_name: jellyfin
+x-casaos:
+  id: crewdeck.jellyfin
+  architectures:
+  - amd64
+  - arm64
+  main: jellyfin
+  author: ZimaOS Team
+  category: Media
+  description:
+    en_US: 'Jellyfin stands out among media server applications for its fully open-source, free, and privacy-focused design. Unlike Emby and Plex, Jellyfin delivers robust media management, real-time transcoding,
+      and granular multi-user permissions without subscription costs, operating independently of cloud services to ensure full user control over data. Its community-driven development and efficient resource
+      usage enable smooth performance on low-end devices, making it the go-to choice for privacy-conscious and budget-savvy users.
+
+
+      Picture your movies, TV shows, and music at your fingertips, accessible on any device. Jellyfin transforms your media collection into a personalized entertainment hub, surpassing traditional photo
+      albums with a seamless browsing and playback experience.
+
+      Jellyfin offers high-quality streaming, automatic metadata fetching, and personalized recommendations, all at no cost. It supports multiple users, each with their own media library, catering to the
+      diverse needs of families or teams.
+
+      Deploying Jellyfin on private cloud devices like Zima provides near-unlimited storage, smooth streaming, and secure multi-device access. For NAS enthusiasts or anyone looking to elevate their home
+      media setup, Jellyfin is the perfect solution.
+
+      '
+    es_ES: Jellyfin organiza tus películas, series, música y fotos y te deja verlas desde el navegador, la tele o el móvil. Es libre y no envía nada a nadie.
+  developer: Jellyfin
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Jellyfin/icon.svg
+  tagline:
+    en_US: The personal Media System
+    es_ES: Tu servidor de películas, series y música
+  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Jellyfin/thumbnail.png
+  tips:
+    before_install:
+      es_ES: 'Pon tus películas, series y música dentro de la carpeta Media de la carpeta de datos que elijas. Si el equipo tiene gráfica Intel o AMD, Jellyfin la usa para convertir vídeo (/dev/dri).
+
+        '
+  title:
+    en_US: Jellyfin
+    es_ES: Jellyfin
+  index: /
+  port_map: '8097'
+  version: 12.2.0
+  website: https://jellyfin.org/
+  repo: https://github.com/jellyfin/jellyfin
+  support: https://github.com/jellyfin/jellyfin/issues
+  docs: https://jellyfin.org/docs/

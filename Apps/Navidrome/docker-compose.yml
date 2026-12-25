@@ -1,0 +1,88 @@
+name: navidrome
+services:
+  navidrome:
+    container_name: navidrome
+    deploy:
+      resources:
+        reservations:
+          memory: 1024M
+    image: deluan/navidrome:0.61.2
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Navidrome/icon.svg
+    restart: unless-stopped
+    ports:
+    - target: 4533
+      published: '4533'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/data
+      target: /data
+    - type: bind
+      source: /DATA/Media/Music
+      target: /music
+    environment:
+      ND_SCANSCHEDULE: 1h
+      ND_LOGLEVEL: info
+      ND_SESSIONTIMEOUT: 24h
+      ND_BASEURL: ''
+      TZ: $TZ
+    network_mode: bridge
+    privileged: false
+    x-casaos:
+      envs:
+      - container: ND_SCANSCHEDULE
+        description:
+          en_US: Configure periodic scans using cron syntax.
+      - container: ND_LOGLEVEL
+        description:
+          en_US: Log level.
+      - container: ND_SESSIONTIMEOUT
+        description:
+          en_US: How long Navidrome will wait before closing web ui idle sessions
+      - container: ND_BASEURL
+        description:
+          en_US: 'Base URL (only the path part) to configure Navidrome behind a proxy (ex: /music)'
+      - container: TZ
+        description:
+          en_US: TimeZone
+      volumes:
+      - container: /data
+        description:
+          en_US: AppData Data File
+      - container: /music
+        description:
+          en_US: Music folder
+      ports:
+      - container: '4533'
+        description:
+          en_US: WebUI Port for Navidrome
+x-casaos:
+  id: crewdeck.navidrome
+  architectures:
+  - amd64
+  - arm64
+  - arm
+  author: The Navidrome Authors
+  category: Media
+  description:
+    en_US: Navidrome is an open source web-based music collection server and streamer. It gives you freedom to listen to your music collection from any browser or mobile device. It's like your personal
+      Spotify!
+    es_ES: 'Navidrome convierte tu colección de música en un servicio como Spotify: escúchala desde el navegador o desde apps compatibles con Subsonic en el móvil.'
+  tagline:
+    en_US: Music Collection and Streaming Server
+    es_ES: Tu propio servicio de música
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Navidrome/icon.svg
+  index: /
+  main: navidrome
+  port_map: '4533'
+  scheme: http
+  store_app_id: navidrome
+  title:
+    en_US: Navidrome
+    es_ES: Navidrome
+  version: 0.61.2
+  website: https://www.navidrome.org
+  repo: https://github.com/navidrome/navidrome
+  support: https://github.com/navidrome/navidrome/issues
+  docs: https://www.navidrome.org/docs/

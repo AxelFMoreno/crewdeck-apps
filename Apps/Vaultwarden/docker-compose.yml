@@ -40,11 +40,10 @@ x-casaos:
       service might not be ideal.
     es_ES: Vaultwarden guarda tus contraseñas cifradas en tu equipo y funciona con las apps y extensiones oficiales de Bitwarden. Para usarlo desde fuera de casa necesita HTTPS.
   developer: Daniel García
-  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Vaultwarden/icon.svg
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Vaultwarden/icon.png
   tagline:
     en_US: A self-hosted Bitwarden server
     es_ES: Gestor de contraseñas compatible con Bitwarden
-  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Vaultwarden/thumbnail.png
   tips:
     before_install:
       es_ES: 'Las apps de Bitwarden exigen HTTPS. En casa funciona entrando por la web; para usarla desde el móvil o fuera de casa hace falta ponerla detrás de un proxy con certificado.

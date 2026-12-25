@@ -110,11 +110,10 @@ x-casaos:
       '
     es_ES: Pi-hole hace de DNS para tu red y bloquea anuncios y rastreadores en todos los dispositivos, sin instalar nada en ellos. Después hay que poner la IP del equipo como DNS en el router.
   developer: Pi-hole
-  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Pihole/icon.svg
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Pihole/icon.png
   tagline:
     en_US: Network-wide Ad Blocking
     es_ES: Bloquea anuncios y rastreadores en toda la red
-  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Pihole/thumbnaill.jpg
   tips:
     before_install:
       en_US: 'No fixed password: Pi-hole creates one on first start and prints it in its log. To set yours, open the container terminal and run `pihole setpassword`.

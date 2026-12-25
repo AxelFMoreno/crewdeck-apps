@@ -1,0 +1,25 @@
+{
+  "archivos": {
+    "Apps/HomeAssistant/docker-compose.yml": "2b9b779d781fcd7d85c588ab855ecc37fc270c0acee09f461b66449410a3bf3b",
+    "Apps/HomeAssistant/icon.png": "7a725c0b5400b8d43a9866184f7e057ffc68d1dc3e9e416449060c94e7268b83",
+    "Apps/Immich/docker-compose.yml": "5294afea8786873fb3308431965979a7191f3bb0175c835d5565dd704bcff1db",
+    "Apps/Immich/icon.png": "30209c118f99283adc82a679f1f4f2aca724d841fe4dd56f39a3cc5331defff7",
+    "Apps/Jellyfin/docker-compose.yml": "d65dd1b0428cea722d09804f44105bb957f2bcb74b3bc3aa63f4b7f1ea3fde0b",
+    "Apps/Jellyfin/icon.png": "ef6c5bfb9caa4a10abb3bea91e3ac28f98a8936a3b1b6574b3c5e095c10131b5",
+    "Apps/Navidrome/docker-compose.yml": "6e49e6b7ec7e8c5a1f41efed2bf5371b2d714fd84dfc920197f889ee5a6079ed",
+    "Apps/Navidrome/icon.png": "e21dce1eaf31364f2814c1ab01815b66b7e045181d9d57147ced2362ecf8ba73",
+    "Apps/Nextcloud/docker-compose.yml": "97766867698ff724c8d3f9f600af44d73cb10ec4a1a4368f4413441f2f639e3a",
+    "Apps/Nextcloud/icon.png": "c5fdfb046f94152d743396cd64ee13d12926f19ef8420d4e437627d40a37cf03",
+    "Apps/Pihole/docker-compose.yml": "4e54c7437d99331f17a841487be2dbb82dceac67bba88d677e8e9043262046b3",
+    "Apps/Pihole/icon.png": "ed3d87d0653486ba8117c7ded425f371f90ef53ff771a4d1932277cbfdbe9aee",
+    "Apps/Syncthing/docker-compose.yml": "212ada8a9aec43ecb8d44eb1b35efdfcfef9255b5a60d3bc097310241d54fb47",
+    "Apps/Syncthing/icon.png": "ce92a48367be682881aaf1573d501b3692a03b52e167625d75ab153a5729bd91",
+    "Apps/UptimeKuma/docker-compose.yml": "067fa81510a0ea1b5b63eddbf9291843cf284a86c4c166bf1e8d5676a01098d3",
+    "Apps/UptimeKuma/icon.png": "e279564f51938c8242b6c10d10c737cc73ba5377088745d1e4240813fe1ee612",
+    "Apps/Vaultwarden/docker-compose.yml": "fb3d9a7cfcf62bc8aed5ce6c92c02f5c6d73b70dadb833c1625d760ddb8ede41",
+    "Apps/Vaultwarden/icon.png": "ab09029b77d844f396b9dd5dab35643113f2068e63189df51682e4e1646ab8d6",
+    "featured-apps.json": "fb7ffa63d0c6f8066635991ead041ada3598c7b6fa66ab6dd2d5adbcd8078aa0"
+  },
+  "fecha": 1798236363,
+  "formato": 1
+}

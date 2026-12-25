@@ -98,11 +98,10 @@ x-casaos:
       '
     es_ES: Home Assistant une luces, enchufes, sensores y aparatos de muchas marcas y te deja automatizarlos, sin depender de la nube de cada fabricante.
   developer: Home Assistant
-  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/HomeAssistant/icon.svg
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/HomeAssistant/icon.png
   tagline:
     en_US: Open source home automation that puts local control and privacy first.
     es_ES: Controla tu casa inteligente desde un solo sitio
-  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/HomeAssistant/thumbnail.png
   tips:
     before_install:
       es_ES: 'Home Assistant pide modo privilegiado y la red del equipo: los necesita para descubrir y controlar los aparatos de tu red (Bluetooth, Zigbee, mDNS). Instálala solo si te fías de la imagen

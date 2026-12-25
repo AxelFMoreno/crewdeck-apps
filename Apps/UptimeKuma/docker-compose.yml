@@ -78,11 +78,10 @@ x-casaos:
       '
     es_ES: Uptime Kuma comprueba cada poco tus webs, servicios y equipos y te avisa (Telegram, correo y más) si alguno deja de responder.
   developer: Louis Lam
-  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/UptimeKuma/icon.svg
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/UptimeKuma/icon.png
   tagline:
     en_US: A fancy monitoring tool
     es_ES: Vigila que tus webs y servicios estén en marcha
-  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/UptimeKuma/thumbnail.png
   tips: {}
   title:
     en_US: Uptime Kuma

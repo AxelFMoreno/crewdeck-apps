@@ -100,11 +100,10 @@ x-casaos:
       '
     es_ES: Syncthing mantiene carpetas iguales entre tu equipo, tus ordenadores y tus móviles, directamente entre ellos y cifrado, sin pasar por ninguna nube.
   developer: Syncthing
-  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Syncthing/icon.svg
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Syncthing/icon.png
   tagline:
     en_US: Open decentralized file synchronization
     es_ES: Sincroniza carpetas entre tus dispositivos
-  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Syncthing/thumbnail.png
   tips: {}
   title:
     en_US: Syncthing

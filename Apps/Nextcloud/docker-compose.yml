@@ -59,11 +59,10 @@ x-casaos:
       '
     es_ES: 'Nextcloud te da una nube como Dropbox o Google Drive, pero en tu equipo: sincroniza archivos, comparte carpetas y guarda calendario y contactos.'
   developer: Nextcloud
-  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Nextcloud/icon.svg
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Nextcloud/icon.png
   tagline:
     en_US: Content collaboration platform
     es_ES: 'Tu nube propia: archivos, calendario y contactos'
-  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Nextcloud/thumbnail.png
   tips: {}
   title:
     en_US: Nextcloud

@@ -76,8 +76,7 @@ x-casaos:
   category: Media
   author: Cp0204
   developer: alextran1502
-  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Immich/icon.svg
-  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Immich/thumbnail.png
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Immich/icon.png
   description:
     en_US: 'Immich: Revolutionizing Your Home Media Experience
 

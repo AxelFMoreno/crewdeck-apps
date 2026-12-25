@@ -98,11 +98,10 @@ x-casaos:
       '
     es_ES: Jellyfin organiza tus películas, series, música y fotos y te deja verlas desde el navegador, la tele o el móvil. Es libre y no envía nada a nadie.
   developer: Jellyfin
-  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Jellyfin/icon.svg
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Jellyfin/icon.png
   tagline:
     en_US: The personal Media System
     es_ES: Tu servidor de películas, series y música
-  thumbnail: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Jellyfin/thumbnail.png
   tips:
     before_install:
       es_ES: 'Pon tus películas, series y música dentro de la carpeta Media de la carpeta de datos que elijas. Si el equipo tiene gráfica Intel o AMD, Jellyfin la usa para convertir vídeo (/dev/dri).

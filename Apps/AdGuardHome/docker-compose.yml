@@ -1,0 +1,78 @@
+name: adguard-home
+services:
+  adguardhome:
+    container_name: adguardhome
+    image: adguard/adguardhome:v1.0.3
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    restart: unless-stopped
+    ports:
+    - target: 53
+      published: '53'
+      protocol: tcp
+    - target: 53
+      published: '53'
+      protocol: udp
+    - target: 3000
+      published: '3000'
+      protocol: tcp
+    - target: 80
+      published: '3080'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/work
+      target: /opt/adguardhome/work
+    - type: bind
+      source: /DATA/AppData/$AppID/conf
+      target: /opt/adguardhome/conf
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/AdGuardHome/icon.png
+    x-casaos:
+      ports:
+      - container: '53'
+        description:
+          en_US: DNS
+          es_ES: DNS
+      - container: '3000'
+        description:
+          en_US: Setup wizard
+          es_ES: Asistente inicial
+      - container: '80'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.adguard-home
+  architectures:
+  - amd64
+  - arm64
+  main: adguardhome
+  author: AdGuard
+  category: Network
+  description:
+    en_US: A DNS server that blocks ads, trackers and malicious sites on every device of your network, with per-device statistics.
+    es_ES: Un servidor DNS que bloquea anuncios, rastreadores y sitios peligrosos en todos los equipos de tu red, con estadísticas por dispositivo.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/AdGuardHome/icon.png
+  tagline:
+    en_US: Blocks ads and trackers for the whole house
+    es_ES: Bloquea anuncios y rastreadores en toda la casa
+  title:
+    en_US: AdGuard Home
+    es_ES: AdGuard Home
+  tips:
+    before_install:
+      en_US: 'Do not install it together with Pi-hole: both need port 53. Open port 3000 to run the setup wizard, then use the web on port 3080. Point your router DNS to this server.'
+      es_ES: 'No la instales junto con Pi-hole: las dos necesitan el puerto 53. Abre el puerto 3000 para el asistente inicial y después usa la web en el puerto 3080. Pon este equipo como DNS en tu router.'
+  index: /
+  port_map: '3000'
+  scheme: http
+  store_app_id: adguard-home
+  version: 1.0.3
+  website: https://adguard.com/adguard-home/overview.html
+  repo: https://github.com/AdguardTeam/AdGuardHome
+  support: https://github.com/AdguardTeam/AdGuardHome/issues
+  docs: https://adguard.com/adguard-home/overview.html

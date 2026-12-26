@@ -1,0 +1,58 @@
+name: freshrss
+services:
+  freshrss:
+    container_name: freshrss
+    image: lscr.io/linuxserver/freshrss:1.31.1-ls337
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    restart: unless-stopped
+    ports:
+    - target: 80
+      published: '8086'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/config
+      target: /config
+    environment:
+      PUID: $PUID
+      PGID: $PGID
+      TZ: $TZ
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/FreshRSS/icon.png
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.freshrss
+  architectures:
+  - amd64
+  - arm64
+  main: freshrss
+  author: linuxserver.io
+  category: Productivity
+  description:
+    en_US: An RSS reader to follow websites, blogs and channels in one place, in the order they publish. Works with mobile RSS apps.
+    es_ES: Un lector RSS para seguir páginas, blogs y canales en un solo sitio, en el orden en que publican. Funciona con apps RSS del móvil.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/FreshRSS/icon.png
+  tagline:
+    en_US: Your news, without algorithms
+    es_ES: Tus noticias, sin algoritmos
+  title:
+    en_US: FreshRSS
+    es_ES: FreshRSS
+  index: /
+  port_map: '8086'
+  scheme: http
+  store_app_id: freshrss
+  version: 1.31.1
+  website: https://freshrss.org
+  repo: https://github.com/FreshRSS/FreshRSS
+  support: https://github.com/FreshRSS/FreshRSS/issues
+  docs: https://freshrss.org

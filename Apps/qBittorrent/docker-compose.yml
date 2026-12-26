@@ -1,0 +1,82 @@
+name: qbittorrent
+services:
+  qbittorrent:
+    container_name: qbittorrent
+    image: lscr.io/linuxserver/qbittorrent:5.3.2_v2.1.3-ls496
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    restart: unless-stopped
+    ports:
+    - target: 8085
+      published: '8085'
+      protocol: tcp
+    - target: 6881
+      published: '6881'
+      protocol: tcp
+    - target: 6881
+      published: '6881'
+      protocol: udp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/config
+      target: /config
+    - type: bind
+      source: /DATA/Downloads
+      target: /downloads
+    environment:
+      PUID: $PUID
+      PGID: $PGID
+      TZ: $TZ
+      WEBUI_PORT: '8085'
+      TORRENTING_PORT: '6881'
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/qBittorrent/icon.png
+    x-casaos:
+      ports:
+      - container: '8085'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+      - container: '6881'
+        description:
+          en_US: Torrent port
+          es_ES: Puerto de los torrents
+      volumes:
+      - container: /downloads
+        description:
+          en_US: Downloads folder
+          es_ES: Carpeta de descargas
+x-casaos:
+  id: crewdeck.qbittorrent
+  architectures:
+  - amd64
+  - arm64
+  main: qbittorrent
+  author: linuxserver.io
+  category: Downloader
+  description:
+    en_US: The well-known open source BitTorrent client, with its web interface, download categories and speed limits.
+    es_ES: El conocido cliente BitTorrent de código abierto, con su interfaz web, categorías de descarga y límites de velocidad.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/qBittorrent/icon.png
+  tagline:
+    en_US: BitTorrent downloads from the browser
+    es_ES: Descargas BitTorrent desde el navegador
+  title:
+    en_US: qBittorrent
+    es_ES: qBittorrent
+  tips:
+    before_install:
+      en_US: The first password is temporary and is written in the container log (Docker → qbittorrent → Log). Change it in Tools → Options → Web UI.
+      es_ES: La primera contraseña es temporal y sale en el registro del contenedor (Docker → qbittorrent → Registro). Cámbiala en Herramientas → Opciones → Interfaz web.
+  index: /
+  port_map: '8085'
+  scheme: http
+  store_app_id: qbittorrent
+  version: 5.3.2
+  website: https://www.qbittorrent.org
+  repo: https://github.com/qbittorrent/qBittorrent
+  support: https://github.com/qbittorrent/qBittorrent/issues
+  docs: https://www.qbittorrent.org

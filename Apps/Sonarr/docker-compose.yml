@@ -1,0 +1,77 @@
+name: sonarr
+services:
+  sonarr:
+    container_name: sonarr
+    image: lscr.io/linuxserver/sonarr:4.0.20.3014-ls329
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    restart: unless-stopped
+    ports:
+    - target: 8989
+      published: '8989'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/config
+      target: /config
+    - type: bind
+      source: /DATA/Media/TV Shows
+      target: /tv
+    - type: bind
+      source: /DATA/Downloads
+      target: /downloads
+    environment:
+      PUID: $PUID
+      PGID: $PGID
+      TZ: $TZ
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Sonarr/icon.png
+    x-casaos:
+      ports:
+      - container: '8989'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+      volumes:
+      - container: /tv
+        description:
+          en_US: Library folder
+          es_ES: Carpeta de la biblioteca
+      - container: /downloads
+        description:
+          en_US: Downloads folder
+          es_ES: Carpeta de descargas
+x-casaos:
+  id: crewdeck.sonarr
+  architectures:
+  - amd64
+  - arm64
+  main: sonarr
+  author: linuxserver.io
+  category: Downloader
+  description:
+    en_US: Watches for new episodes of your series, sends them to the download client and organizes them for Jellyfin.
+    es_ES: Vigila los episodios nuevos de tus series, los manda al cliente de descargas y los ordena para Jellyfin.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Sonarr/icon.png
+  tagline:
+    en_US: Keeps your series up to date
+    es_ES: Tus series siempre al día
+  title:
+    en_US: Sonarr
+    es_ES: Sonarr
+  tips:
+    before_install:
+      en_US: Set a login on the first visit (Settings → General → Authentication), above all if you open it outside home.
+      es_ES: En la primera visita pon usuario y contraseña (Settings → General → Authentication), sobre todo si la abres desde fuera de casa.
+  index: /
+  port_map: '8989'
+  scheme: http
+  store_app_id: sonarr
+  version: 4.0.20
+  website: https://sonarr.tv
+  repo: https://github.com/Sonarr/Sonarr
+  support: https://github.com/Sonarr/Sonarr/issues
+  docs: https://sonarr.tv

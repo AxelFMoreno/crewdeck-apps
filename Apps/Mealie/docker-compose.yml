@@ -1,0 +1,64 @@
+name: mealie
+services:
+  mealie:
+    container_name: mealie
+    image: ghcr.io/mealie-recipes/mealie:v3.33.0
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    restart: unless-stopped
+    ports:
+    - target: 9000
+      published: '9925'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/data
+      target: /app/data
+    environment:
+      ALLOW_SIGNUP: 'false'
+      PUID: $PUID
+      PGID: $PGID
+      TZ: $TZ
+      DEFAULT_GROUP: Casa
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Mealie/icon.png
+    x-casaos:
+      ports:
+      - container: '9000'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.mealie
+  architectures:
+  - amd64
+  - arm64
+  main: mealie
+  author: Mealie contributors
+  category: Home
+  description:
+    en_US: Save recipes from any website with one click, plan the week and build the shopping list automatically.
+    es_ES: Guarda recetas de cualquier página con un clic, planea la semana y arma la lista de la compra sola.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Mealie/icon.png
+  tagline:
+    en_US: Recipes, meal plans and shopping lists
+    es_ES: Recetas, menú semanal y lista de la compra
+  title:
+    en_US: Mealie
+    es_ES: Mealie
+  tips:
+    before_install:
+      en_US: 'First login: changeme@example.com / MyPassword. Change the email and password right away in your profile.'
+      es_ES: 'Primer inicio: changeme@example.com con la contraseña MyPassword. Cambia el correo y la contraseña enseguida en tu perfil.'
+  index: /
+  port_map: '9925'
+  scheme: http
+  store_app_id: mealie
+  version: 3.33.0
+  website: https://mealie.io
+  repo: https://github.com/mealie-recipes/mealie
+  support: https://github.com/mealie-recipes/mealie/issues
+  docs: https://mealie.io

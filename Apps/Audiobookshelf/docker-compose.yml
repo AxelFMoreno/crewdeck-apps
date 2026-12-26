@@ -1,0 +1,74 @@
+name: audiobookshelf
+services:
+  audiobookshelf:
+    container_name: audiobookshelf
+    image: ghcr.io/advplyr/audiobookshelf:3.0.1
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    restart: unless-stopped
+    ports:
+    - target: 80
+      published: '13378'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/config
+      target: /config
+    - type: bind
+      source: /DATA/AppData/$AppID/metadata
+      target: /metadata
+    - type: bind
+      source: /DATA/Media/Audiobooks
+      target: /audiobooks
+    - type: bind
+      source: /DATA/Media/Podcasts
+      target: /podcasts
+    environment:
+      TZ: $TZ
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Audiobookshelf/icon.png
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+      volumes:
+      - container: /audiobooks
+        description:
+          en_US: Audiobooks folder
+          es_ES: Carpeta de audiolibros
+      - container: /podcasts
+        description:
+          en_US: Podcasts folder
+          es_ES: Carpeta de podcasts
+x-casaos:
+  id: crewdeck.audiobookshelf
+  architectures:
+  - amd64
+  - arm64
+  main: audiobookshelf
+  author: advplyr
+  category: Media
+  description:
+    en_US: Stream your audiobooks and podcasts to any device, keeping your progress in sync. Has apps for Android and iOS.
+    es_ES: Escucha tus audiolibros y podcasts en cualquier dispositivo y sigue donde te quedaste. Tiene app para Android e iPhone.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Audiobookshelf/icon.png
+  tagline:
+    en_US: Audiobooks and podcasts at home
+    es_ES: Audiolibros y podcasts en casa
+  title:
+    en_US: Audiobookshelf
+    es_ES: Audiobookshelf
+  index: /
+  port_map: '13378'
+  scheme: http
+  store_app_id: audiobookshelf
+  version: 3.0.1
+  website: https://www.audiobookshelf.org
+  repo: https://github.com/advplyr/audiobookshelf
+  support: https://github.com/advplyr/audiobookshelf/issues
+  docs: https://www.audiobookshelf.org

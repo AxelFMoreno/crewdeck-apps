@@ -1,0 +1,62 @@
+name: prowlarr
+services:
+  prowlarr:
+    container_name: prowlarr
+    image: lscr.io/linuxserver/prowlarr:3.2.1.5871-ls174
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    restart: unless-stopped
+    ports:
+    - target: 9696
+      published: '9696'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/config
+      target: /config
+    environment:
+      PUID: $PUID
+      PGID: $PGID
+      TZ: $TZ
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Prowlarr/icon.png
+    x-casaos:
+      ports:
+      - container: '9696'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.prowlarr
+  architectures:
+  - amd64
+  - arm64
+  main: prowlarr
+  author: linuxserver.io
+  category: Downloader
+  description:
+    en_US: Keeps your indexers in one place and shares them with Sonarr and Radarr.
+    es_ES: Guarda tus indexadores en un solo sitio y los comparte con Sonarr y Radarr.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Prowlarr/icon.png
+  tagline:
+    en_US: Indexer manager for Sonarr and Radarr
+    es_ES: Gestor de indexadores para Sonarr y Radarr
+  title:
+    en_US: Prowlarr
+    es_ES: Prowlarr
+  tips:
+    before_install:
+      en_US: Set a login on the first visit (Settings → General → Authentication), above all if you open it outside home.
+      es_ES: En la primera visita pon usuario y contraseña (Settings → General → Authentication), sobre todo si la abres desde fuera de casa.
+  index: /
+  port_map: '9696'
+  scheme: http
+  store_app_id: prowlarr
+  version: 3.2.1
+  website: https://prowlarr.com
+  repo: https://github.com/Prowlarr/Prowlarr
+  support: https://github.com/Prowlarr/Prowlarr/issues
+  docs: https://prowlarr.com

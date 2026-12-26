@@ -1,0 +1,66 @@
+name: kavita
+services:
+  kavita:
+    container_name: kavita
+    image: lscr.io/linuxserver/kavita:v0.9.2-ls137
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    restart: unless-stopped
+    ports:
+    - target: 5000
+      published: '5000'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/config
+      target: /config
+    - type: bind
+      source: /DATA/Media/Books
+      target: /data
+    environment:
+      PUID: $PUID
+      PGID: $PGID
+      TZ: $TZ
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Kavita/icon.png
+    x-casaos:
+      ports:
+      - container: '5000'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+      volumes:
+      - container: /data
+        description:
+          en_US: Library folder
+          es_ES: Carpeta de la biblioteca
+x-casaos:
+  id: crewdeck.kavita
+  architectures:
+  - amd64
+  - arm64
+  main: kavita
+  author: linuxserver.io
+  category: Media
+  description:
+    en_US: A fast reading server for comics, manga and e-books, with reading lists, progress and multiple users.
+    es_ES: Un servidor de lectura rápido para cómics, manga y libros, con listas de lectura, progreso y varios usuarios.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Kavita/icon.png
+  tagline:
+    en_US: Comics, manga and books in the browser
+    es_ES: Cómics, manga y libros en el navegador
+  title:
+    en_US: Kavita
+    es_ES: Kavita
+  index: /
+  port_map: '5000'
+  scheme: http
+  store_app_id: kavita
+  version: 0.9.2
+  website: https://www.kavitareader.com
+  repo: https://github.com/Kareadita/Kavita
+  support: https://github.com/Kareadita/Kavita/issues
+  docs: https://www.kavitareader.com

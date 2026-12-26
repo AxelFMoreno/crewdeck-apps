@@ -1,0 +1,60 @@
+name: memos
+services:
+  memos:
+    container_name: memos
+    image: neosmemo/memos:26.11.3
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    restart: unless-stopped
+    ports:
+    - target: 5230
+      published: '5230'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/data
+      target: /var/opt/memos
+    environment:
+      TZ: $TZ
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Memos/icon.png
+    x-casaos:
+      ports:
+      - container: '5230'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.memos
+  architectures:
+  - amd64
+  - arm64
+  main: memos
+  author: usememos
+  category: Notes
+  description:
+    en_US: A lightweight place for quick notes and ideas with Markdown, tags and search, like a private timeline.
+    es_ES: Un sitio ligero para notas rápidas e ideas, con Markdown, etiquetas y búsqueda, como un muro privado.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Memos/icon.png
+  tagline:
+    en_US: Quick notes, just for you
+    es_ES: Notas rápidas, solo para ti
+  title:
+    en_US: Memos
+    es_ES: Memos
+  tips:
+    before_install:
+      en_US: The first account you create becomes the administrator.
+      es_ES: La primera cuenta que crees será la de administrador.
+  index: /
+  port_map: '5230'
+  scheme: http
+  store_app_id: memos
+  version: 26.11.3
+  website: https://www.usememos.com
+  repo: https://github.com/usememos/memos
+  support: https://github.com/usememos/memos/issues
+  docs: https://www.usememos.com

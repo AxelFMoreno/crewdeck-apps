@@ -1,0 +1,63 @@
+name: ntfy
+services:
+  ntfy:
+    container_name: ntfy
+    image: binwiederhier/ntfy:v2.39.0
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    restart: unless-stopped
+    command:
+    - serve
+    ports:
+    - target: 80
+      published: '8090'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/cache
+      target: /var/cache/ntfy
+    - type: bind
+      source: /DATA/AppData/$AppID/config
+      target: /etc/ntfy
+    environment:
+      TZ: $TZ
+      NTFY_CACHE_FILE: /var/cache/ntfy/cache.db
+      NTFY_BEHIND_PROXY: 'true'
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Ntfy/icon.png
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Web interface and API
+          es_ES: Interfaz web y API
+x-casaos:
+  id: crewdeck.ntfy
+  architectures:
+  - amd64
+  - arm64
+  main: ntfy
+  author: Philipp C. Heckel
+  category: Communication
+  description:
+    en_US: Send notifications to your phone or desktop from any script or app with a simple HTTP request. Has apps for Android and iOS.
+    es_ES: Manda avisos a tu móvil o computadora desde cualquier script o app con una simple petición HTTP. Tiene app para Android e iPhone.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Ntfy/icon.png
+  tagline:
+    en_US: Push notifications to your phone
+    es_ES: Notificaciones a tu móvil
+  title:
+    en_US: ntfy
+    es_ES: ntfy
+  index: /
+  port_map: '8090'
+  scheme: http
+  store_app_id: ntfy
+  version: 2.39.0
+  website: https://ntfy.sh
+  repo: https://github.com/binwiederhier/ntfy
+  support: https://github.com/binwiederhier/ntfy/issues
+  docs: https://ntfy.sh

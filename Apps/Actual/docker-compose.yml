@@ -1,0 +1,60 @@
+name: actual
+services:
+  actual:
+    container_name: actual
+    image: actualbudget/actual-server:26.12.0
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    restart: unless-stopped
+    ports:
+    - target: 5006
+      published: '5006'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/data
+      target: /data
+    environment:
+      TZ: $TZ
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Actual/icon.png
+    x-casaos:
+      ports:
+      - container: '5006'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.actual
+  architectures:
+  - amd64
+  - arm64
+  main: actual
+  author: Actual Budget contributors
+  category: Finance
+  description:
+    en_US: 'Envelope budgeting that is fast and private: plan every peso, import bank statements and sync between your devices.'
+    es_ES: 'Presupuesto por sobres rápido y privado: asigna cada peso, importa los movimientos del banco y sincroniza entre tus dispositivos.'
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Actual/icon.png
+  tagline:
+    en_US: A simple, private budget
+    es_ES: Tu presupuesto, sencillo y privado
+  title:
+    en_US: Actual Budget
+    es_ES: Actual Budget
+  tips:
+    before_install:
+      en_US: The first time, it asks you to create a server password. Browsers only allow its offline mode over HTTPS.
+      es_ES: La primera vez te pide crear una contraseña para el servidor. El modo sin conexión de los navegadores solo funciona con HTTPS.
+  index: /
+  port_map: '5006'
+  scheme: http
+  store_app_id: actual
+  version: 26.12.0
+  website: https://actualbudget.org
+  repo: https://github.com/actualbudget/actual
+  support: https://github.com/actualbudget/actual/issues
+  docs: https://actualbudget.org

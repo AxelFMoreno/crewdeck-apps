@@ -1,0 +1,62 @@
+name: homepage
+services:
+  homepage:
+    container_name: homepage
+    image: ghcr.io/gethomepage/homepage:v2.11.0
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    restart: unless-stopped
+    ports:
+    - target: 3000
+      published: '3002'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/config
+      target: /app/config
+    environment:
+      HOMEPAGE_ALLOWED_HOSTS: '*'
+      PUID: $PUID
+      PGID: $PGID
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Homepage/icon.png
+    x-casaos:
+      ports:
+      - container: '3000'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.homepage
+  architectures:
+  - amd64
+  - arm64
+  main: homepage
+  author: gethomepage
+  category: Dashboard
+  description:
+    en_US: A fast, customizable start page with your services, bookmarks and widgets. It is configured with simple files in its config folder.
+    es_ES: Una página de inicio rápida y personalizable con tus servicios, marcadores y widgets. Se configura con archivos sencillos en su carpeta de configuración.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Homepage/icon.png
+  tagline:
+    en_US: A start page for your services
+    es_ES: Una página de inicio para tus servicios
+  title:
+    en_US: Homepage
+    es_ES: Homepage
+  tips:
+    before_install:
+      en_US: 'It does not get access to Docker: add your services by editing services.yaml in its config folder (/DATA/AppData/homepage/config).'
+      es_ES: 'No tiene acceso a Docker: añade tus servicios editando services.yaml en su carpeta de configuración (/DATA/AppData/homepage/config).'
+  index: /
+  port_map: '3002'
+  scheme: http
+  store_app_id: homepage
+  version: 2.11.0
+  website: https://gethomepage.dev
+  repo: https://github.com/gethomepage/homepage
+  support: https://github.com/gethomepage/homepage/issues
+  docs: https://gethomepage.dev

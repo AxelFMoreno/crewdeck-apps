@@ -1,0 +1,77 @@
+name: radarr
+services:
+  radarr:
+    container_name: radarr
+    image: lscr.io/linuxserver/radarr:7.1.2.11103-ls332
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    restart: unless-stopped
+    ports:
+    - target: 7878
+      published: '7878'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/config
+      target: /config
+    - type: bind
+      source: /DATA/Media/Movies
+      target: /movies
+    - type: bind
+      source: /DATA/Downloads
+      target: /downloads
+    environment:
+      PUID: $PUID
+      PGID: $PGID
+      TZ: $TZ
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Radarr/icon.png
+    x-casaos:
+      ports:
+      - container: '7878'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+      volumes:
+      - container: /movies
+        description:
+          en_US: Library folder
+          es_ES: Carpeta de la biblioteca
+      - container: /downloads
+        description:
+          en_US: Downloads folder
+          es_ES: Carpeta de descargas
+x-casaos:
+  id: crewdeck.radarr
+  architectures:
+  - amd64
+  - arm64
+  main: radarr
+  author: linuxserver.io
+  category: Downloader
+  description:
+    en_US: Finds the movies on your list, sends them to the download client and organizes them for Jellyfin.
+    es_ES: Busca las películas de tu lista, las manda al cliente de descargas y las ordena para Jellyfin.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Radarr/icon.png
+  tagline:
+    en_US: Movie collection manager
+    es_ES: Gestor de tu colección de películas
+  title:
+    en_US: Radarr
+    es_ES: Radarr
+  tips:
+    before_install:
+      en_US: Set a login on the first visit (Settings → General → Authentication), above all if you open it outside home.
+      es_ES: En la primera visita pon usuario y contraseña (Settings → General → Authentication), sobre todo si la abres desde fuera de casa.
+  index: /
+  port_map: '7878'
+  scheme: http
+  store_app_id: radarr
+  version: 7.1.2
+  website: https://radarr.video
+  repo: https://github.com/Radarr/Radarr
+  support: https://github.com/Radarr/Radarr/issues
+  docs: https://radarr.video

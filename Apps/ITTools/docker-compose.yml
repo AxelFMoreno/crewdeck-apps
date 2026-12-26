@@ -1,0 +1,50 @@
+name: it-tools
+services:
+  it-tools:
+    container_name: it-tools
+    image: corentinth/it-tools:2024.10.22-7ca5933
+    deploy:
+      resources:
+        reservations:
+          memory: 32M
+    restart: unless-stopped
+    ports:
+    - target: 80
+      published: '8088'
+      protocol: tcp
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/ITTools/icon.png
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.it-tools
+  architectures:
+  - amd64
+  - arm64
+  main: it-tools
+  author: Corentin Thomasset
+  category: Developer
+  description:
+    en_US: 'Dozens of small tools in one page: converters, generators, encoders, hash, JSON, regex, network calculators and more. Everything runs in your browser.'
+    es_ES: 'Decenas de herramientas pequeñas en una sola página: convertidores, generadores, codificadores, hash, JSON, regex, calculadoras de red y más. Todo corre en tu navegador.'
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/ITTools/icon.png
+  tagline:
+    en_US: Handy tools for developers
+    es_ES: Herramientas útiles para programar
+  title:
+    en_US: IT-Tools
+    es_ES: IT-Tools
+  index: /
+  port_map: '8088'
+  scheme: http
+  store_app_id: it-tools
+  version: 2024.10.22
+  website: https://it-tools.tech
+  repo: https://github.com/CorentinTh/it-tools
+  support: https://github.com/CorentinTh/it-tools/issues
+  docs: https://it-tools.tech

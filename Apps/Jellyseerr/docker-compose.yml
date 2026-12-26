@@ -1,0 +1,57 @@
+name: jellyseerr
+services:
+  jellyseerr:
+    container_name: jellyseerr
+    image: fallenbagel/jellyseerr:2.7.3
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    restart: unless-stopped
+    ports:
+    - target: 5055
+      published: '5055'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/config
+      target: /app/config
+    environment:
+      TZ: $TZ
+      LOG_LEVEL: info
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Jellyseerr/icon.png
+    x-casaos:
+      ports:
+      - container: '5055'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.jellyseerr
+  architectures:
+  - amd64
+  - arm64
+  main: jellyseerr
+  author: Fallenbagel
+  category: Media
+  description:
+    en_US: Lets your family request movies and series, and sends the requests to Sonarr and Radarr. Works with Jellyfin.
+    es_ES: Deja que tu familia pida películas y series, y manda los pedidos a Sonarr y Radarr. Funciona con Jellyfin.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Jellyseerr/icon.png
+  tagline:
+    en_US: Requests for your Jellyfin library
+    es_ES: Pide películas y series para Jellyfin
+  title:
+    en_US: Jellyseerr
+    es_ES: Jellyseerr
+  index: /
+  port_map: '5055'
+  scheme: http
+  store_app_id: jellyseerr
+  version: 2.7.3
+  website: https://docs.jellyseerr.dev
+  repo: https://github.com/fallenbagel/jellyseerr
+  support: https://github.com/fallenbagel/jellyseerr/issues
+  docs: https://docs.jellyseerr.dev

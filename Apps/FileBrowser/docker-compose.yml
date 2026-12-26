@@ -1,0 +1,70 @@
+name: filebrowser
+services:
+  filebrowser:
+    container_name: filebrowser
+    image: filebrowser/filebrowser:v2.63.23
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    restart: unless-stopped
+    user: $PUID:$PGID
+    ports:
+    - target: 80
+      published: '8087'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/Files
+      target: /srv
+    - type: bind
+      source: /DATA/AppData/$AppID/database
+      target: /database
+    - type: bind
+      source: /DATA/AppData/$AppID/config
+      target: /config
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/FileBrowser/icon.png
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+      volumes:
+      - container: /srv
+        description:
+          en_US: Shared folder
+          es_ES: Carpeta que se comparte
+x-casaos:
+  id: crewdeck.filebrowser
+  architectures:
+  - amd64
+  - arm64
+  main: filebrowser
+  author: File Browser contributors
+  category: File Sync
+  description:
+    en_US: Upload, download, share and edit the files of a folder from the browser, with users and permissions.
+    es_ES: Sube, baja, comparte y edita los archivos de una carpeta desde el navegador, con usuarios y permisos.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/FileBrowser/icon.png
+  tagline:
+    en_US: Your files from any browser
+    es_ES: Tus archivos desde cualquier navegador
+  title:
+    en_US: File Browser
+    es_ES: File Browser
+  tips:
+    before_install:
+      en_US: User «admin»; the first password is random and is written in the container log (Docker → filebrowser → Log). It only sees /DATA/Files.
+      es_ES: Usuario «admin»; la primera contraseña se crea al azar y sale en el registro del contenedor (Docker → filebrowser → Registro). Solo ve /DATA/Files.
+  index: /
+  port_map: '8087'
+  scheme: http
+  store_app_id: filebrowser
+  version: 2.63.23
+  website: https://filebrowser.org
+  repo: https://github.com/filebrowser/filebrowser
+  support: https://github.com/filebrowser/filebrowser/issues
+  docs: https://filebrowser.org

@@ -1,0 +1,98 @@
+name: paperless-ngx
+services:
+  paperless:
+    container_name: paperless
+    image: ghcr.io/paperless-ngx/paperless-ngx:3.6.3
+    deploy:
+      resources:
+        reservations:
+          memory: 1024M
+    restart: unless-stopped
+    depends_on:
+    - broker
+    ports:
+    - target: 8000
+      published: '8010'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/data
+      target: /usr/src/paperless/data
+    - type: bind
+      source: /DATA/Documents/paperless/media
+      target: /usr/src/paperless/media
+    - type: bind
+      source: /DATA/Documents/paperless/consume
+      target: /usr/src/paperless/consume
+    - type: bind
+      source: /DATA/Documents/paperless/export
+      target: /usr/src/paperless/export
+    environment:
+      PAPERLESS_REDIS: redis://paperless-broker:6379
+      PAPERLESS_OCR_LANGUAGE: spa+eng
+      PAPERLESS_TIME_ZONE: $TZ
+      USERMAP_UID: $PUID
+      USERMAP_GID: $PGID
+    networks:
+    - paperless
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/PaperlessNgx/icon.png
+    x-casaos:
+      ports:
+      - container: '8000'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+      volumes:
+      - container: /usr/src/paperless/media
+        description:
+          en_US: Archived documents
+          es_ES: Documentos archivados
+      - container: /usr/src/paperless/consume
+        description:
+          en_US: Drop scans here to import them
+          es_ES: Deja aquí los escaneos para importarlos
+  broker:
+    container_name: paperless-broker
+    image: redis:8.12.2
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/redis
+      target: /data
+    networks:
+    - paperless
+networks:
+  paperless:
+    driver: bridge
+x-casaos:
+  id: crewdeck.paperless-ngx
+  architectures:
+  - amd64
+  - arm64
+  main: paperless
+  author: Paperless-ngx contributors
+  category: Documents
+  description:
+    en_US: 'Paperless-ngx turns your paper documents into a searchable online archive: it reads them with OCR, tags them and lets you find any receipt or contract in seconds.'
+    es_ES: 'Paperless-ngx convierte tus papeles en un archivo que se puede buscar: lee los documentos escaneados (OCR), los etiqueta y te deja encontrar cualquier recibo o contrato en segundos.'
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/PaperlessNgx/icon.png
+  tagline:
+    en_US: Scan, index and archive all your documents
+    es_ES: Archiva y busca todos tus papeles
+  title:
+    en_US: Paperless-ngx
+    es_ES: Paperless-ngx
+  tips:
+    before_install:
+      en_US: Create your user the first time you open it. Drop scans into the «consume» folder (/DATA/Documents/paperless/consume) and Paperless imports them on its own.
+      es_ES: La primera vez que la abras crea tu usuario. Deja los escaneos en la carpeta «consume» (/DATA/Documents/paperless/consume) y Paperless los importa solo.
+  index: /
+  port_map: '8010'
+  scheme: http
+  store_app_id: paperless-ngx
+  version: 3.6.3
+  website: https://docs.paperless-ngx.com
+  repo: https://github.com/paperless-ngx/paperless-ngx
+  support: https://github.com/paperless-ngx/paperless-ngx/issues
+  docs: https://docs.paperless-ngx.com

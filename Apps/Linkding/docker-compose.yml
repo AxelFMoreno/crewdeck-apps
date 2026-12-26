@@ -1,0 +1,70 @@
+name: linkding
+services:
+  linkding:
+    container_name: linkding
+    image: sissbruecker/linkding:1.47.0
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    restart: unless-stopped
+    ports:
+    - target: 9090
+      published: '9090'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/data
+      target: /etc/linkding/data
+    environment:
+      LD_SUPERUSER_NAME: admin
+      LD_SUPERUSER_PASSWORD: cambia-esta-clave
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Linkding/icon.png
+    x-casaos:
+      envs:
+      - container: LD_SUPERUSER_NAME
+        description:
+          en_US: Admin user
+          es_ES: Usuario administrador
+      - container: LD_SUPERUSER_PASSWORD
+        description:
+          en_US: Admin password (change it)
+          es_ES: Contraseña del administrador (cámbiala)
+      ports:
+      - container: '9090'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.linkding
+  architectures:
+  - amd64
+  - arm64
+  main: linkding
+  author: Sascha Ißbrücker
+  category: Productivity
+  description:
+    en_US: Save and tag links, search them later and share them between browsers with its extensions.
+    es_ES: Guarda y etiqueta enlaces, búscalos después y compártelos entre navegadores con sus extensiones.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Linkding/icon.png
+  tagline:
+    en_US: Bookmarks, simple and fast
+    es_ES: Tus marcadores, simples y rápidos
+  title:
+    en_US: linkding
+    es_ES: linkding
+  tips:
+    before_install:
+      en_US: Fill in the admin user and password below before installing (then you can change them inside linkding).
+      es_ES: Pon abajo el usuario y la contraseña del administrador antes de instalar (luego puedes cambiarlos dentro de linkding).
+  index: /
+  port_map: '9090'
+  scheme: http
+  store_app_id: linkding
+  version: 1.47.0
+  website: https://linkding.link
+  repo: https://github.com/sissbruecker/linkding
+  support: https://github.com/sissbruecker/linkding/issues
+  docs: https://linkding.link

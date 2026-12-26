@@ -1,0 +1,60 @@
+name: stirling-pdf
+services:
+  stirling-pdf:
+    container_name: stirling-pdf
+    image: stirlingtools/stirling-pdf:3.6.3
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    restart: unless-stopped
+    ports:
+    - target: 8080
+      published: '8020'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/configs
+      target: /configs
+    - type: bind
+      source: /DATA/AppData/$AppID/tessdata
+      target: /usr/share/tessdata
+    environment:
+      DOCKER_ENABLE_SECURITY: 'false'
+      LANGS: es_ES
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/StirlingPDF/icon.png
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.stirling-pdf
+  architectures:
+  - amd64
+  - arm64
+  main: stirling-pdf
+  author: Stirling-Tools
+  category: Documents
+  description:
+    en_US: Merge, split, compress, convert, sign and OCR PDF files from the browser. Files are processed on your server and never leave home.
+    es_ES: 'Une, separa, comprime, convierte, firma y pasa OCR a tus PDF desde el navegador. Todo se procesa en tu equipo: los archivos no salen de casa.'
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/StirlingPDF/icon.png
+  tagline:
+    en_US: Your own PDF toolbox
+    es_ES: Tu caja de herramientas para PDF
+  title:
+    en_US: Stirling-PDF
+    es_ES: Stirling-PDF
+  index: /
+  port_map: '8020'
+  scheme: http
+  store_app_id: stirling-pdf
+  version: 3.6.3
+  website: https://www.stirlingpdf.com
+  repo: https://github.com/Stirling-Tools/Stirling-PDF
+  support: https://github.com/Stirling-Tools/Stirling-PDF/issues
+  docs: https://www.stirlingpdf.com

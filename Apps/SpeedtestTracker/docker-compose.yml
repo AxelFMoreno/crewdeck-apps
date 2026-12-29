@@ -1,0 +1,67 @@
+name: speedtest-tracker
+services:
+  speedtest-tracker:
+    container_name: speedtest-tracker
+    image: lscr.io/linuxserver/speedtest-tracker:v1.17.0-ls190
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    restart: unless-stopped
+    ports:
+    - target: 80
+      published: '8765'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/config
+      target: /config
+    environment:
+      PUID: $PUID
+      PGID: $PGID
+      TZ: $TZ
+      APP_KEY: base64:Q2FtYmlhRXN0YUNsYXZlUG9yVW5hTnVldmExMjM0NTY=
+      DB_CONNECTION: sqlite
+      SPEEDTEST_SCHEDULE: 0 */6 * * *
+      APP_TIMEZONE: $TZ
+      DISPLAY_TIMEZONE: $TZ
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/SpeedtestTracker/icon.png
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.speedtest-tracker
+  architectures:
+  - amd64
+  - arm64
+  main: speedtest-tracker
+  author: linuxserver.io
+  category: Network
+  description:
+    en_US: Runs internet speed tests on a schedule (every 6 hours by default) and keeps the history in charts, with alerts when it drops.
+    es_ES: Mide la velocidad de tu internet cada cierto tiempo (cada 6 horas de inicio) y guarda el historial en gráficas, con avisos cuando baja.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/SpeedtestTracker/icon.png
+  tagline:
+    en_US: Is your internet what you pay for?
+    es_ES: ¿Tu internet es el que pagas?
+  title:
+    en_US: Speedtest Tracker
+    es_ES: Speedtest Tracker
+  tips:
+    before_install:
+      en_US: 'Change APP_KEY before installing (base64: followed by 32 random bytes). First login: admin@example.com / password — change it right away.'
+      es_ES: 'Cambia APP_KEY antes de instalar (base64: seguido de 32 bytes al azar). Primera entrada: admin@example.com / password; cámbiala enseguida.'
+  index: /
+  port_map: '8765'
+  scheme: http
+  store_app_id: speedtest-tracker
+  version: 1.17.0
+  website: https://docs.speedtest-tracker.dev
+  repo: https://github.com/alexjustesen/speedtest-tracker
+  support: https://github.com/alexjustesen/speedtest-tracker/issues
+  docs: https://docs.speedtest-tracker.dev

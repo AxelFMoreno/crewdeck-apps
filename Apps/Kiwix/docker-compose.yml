@@ -1,0 +1,73 @@
+name: kiwix
+services:
+  kiwix:
+    container_name: kiwix
+    image: ghcr.io/kiwix/kiwix-serve:4.0.0
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    restart: unless-stopped
+    ports:
+    - target: 8080
+      published: '8094'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/Kiwix
+      target: /data
+    environment:
+      TZ: $TZ
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - 'until ls /data/*.zim >/dev/null 2>&1; do echo "Kiwix: no hay archivos .zim en su carpeta; descarga uno de library.kiwix.org"; sleep 30; done; cd /data && exec /usr/local/bin/kiwix-serve --port=8080
+      *.zim'
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Kiwix/icon.png
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+      volumes:
+      - container: /data
+        description:
+          en_US: Folder with the .zim files
+          es_ES: Carpeta con los archivos .zim
+x-casaos:
+  id: crewdeck.kiwix
+  architectures:
+  - amd64
+  - arm64
+  main: kiwix
+  author: Kiwix
+  category: Education
+  description:
+    en_US: 'Serves complete offline libraries on your network: Wikipedia in Spanish, Wiktionary, Project Gutenberg books, Khan Academy, Stack Exchange…'
+    es_ES: 'Sirve bibliotecas completas sin internet en tu red: Wikipedia en español, Wikcionario, libros del Proyecto Gutenberg, Khan Academy, Stack Exchange…'
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Kiwix/icon.png
+  tagline:
+    en_US: Wikipedia without internet
+    es_ES: Wikipedia sin internet
+  title:
+    en_US: Kiwix
+    es_ES: Kiwix
+  tips:
+    before_install:
+      en_US: Download the libraries you want (.zim files, from library.kiwix.org) into the /DATA/Kiwix folder, for example with the Crewdeck file explorer, then restart the app. Until there is at least
+        one, the page does not open.
+      es_ES: Descarga las bibliotecas que quieras (archivos .zim, de library.kiwix.org) en la carpeta /DATA/Kiwix, por ejemplo con el explorador de archivos de Crewdeck, y reinicia la app. Mientras no haya
+        ninguno, la página no abre.
+  index: /
+  port_map: '8094'
+  scheme: http
+  store_app_id: kiwix
+  version: 4.0.0
+  website: https://kiwix.org
+  repo: https://github.com/kiwix/kiwix-tools
+  support: https://github.com/kiwix/kiwix-tools/issues
+  docs: https://kiwix.org

@@ -1,0 +1,70 @@
+name: jdownloader
+services:
+  jdownloader:
+    container_name: jdownloader
+    image: jlesage/jdownloader-2:v26.12.2
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    restart: unless-stopped
+    ports:
+    - target: 5800
+      published: '5800'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/config
+      target: /config
+    - type: bind
+      source: /DATA/Downloads/jdownloader
+      target: /output
+    environment:
+      USER_ID: $PUID
+      GROUP_ID: $PGID
+      TZ: $TZ
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/JDownloader/icon.png
+    x-casaos:
+      ports:
+      - container: '5800'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+      volumes:
+      - container: /output
+        description:
+          en_US: Where downloads are saved
+          es_ES: Dónde se guardan las descargas
+x-casaos:
+  id: crewdeck.jdownloader
+  architectures:
+  - amd64
+  - arm64
+  main: jdownloader
+  author: jlesage
+  category: Downloader
+  description:
+    en_US: 'The well-known download manager, running on your server and used from the browser: links from file hosts, pause and resume, captchas and automatic unpacking.'
+    es_ES: 'El conocido gestor de descargas, corriendo en tu servidor y usado desde el navegador: enlaces de sitios de archivos, pausar y seguir, captchas y descompresión automática.'
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/JDownloader/icon.png
+  tagline:
+    en_US: The classic download manager
+    es_ES: El gestor de descargas de siempre
+  title:
+    en_US: JDownloader 2
+    es_ES: JDownloader 2
+  tips:
+    before_install:
+      en_US: 'The web page has no password: keep it at home or behind the Crewdeck gatekeeper (or set WEB_AUTHENTICATION in its settings).'
+      es_ES: 'La página no tiene contraseña: déjala en casa o detrás del portero de Crewdeck (o activa WEB_AUTHENTICATION en sus ajustes).'
+  index: /
+  port_map: '5800'
+  scheme: http
+  store_app_id: jdownloader
+  version: 26.12.2
+  website: https://jdownloader.org
+  repo: https://github.com/jlesage/docker-jdownloader-2
+  support: https://github.com/jlesage/docker-jdownloader-2/issues
+  docs: https://jdownloader.org

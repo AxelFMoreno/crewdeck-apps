@@ -1,0 +1,62 @@
+name: libretranslate
+services:
+  libretranslate:
+    container_name: libretranslate
+    image: libretranslate/libretranslate:v1.11.0
+    deploy:
+      resources:
+        reservations:
+          memory: 1024M
+    restart: unless-stopped
+    ports:
+    - target: 5000
+      published: '5010'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/models
+      target: /root/.local
+    environment:
+      LT_LOAD_ONLY: es,en,pt,fr,de,it
+      HOME: /root
+    user: 0:0
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/LibreTranslate/icon.png
+    x-casaos:
+      ports:
+      - container: '5000'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.libretranslate
+  architectures:
+  - amd64
+  - arm64
+  main: libretranslate
+  author: LibreTranslate
+  category: AI
+  description:
+    en_US: 'A machine translator that runs on your server: translate text and documents between Spanish, English and more, without sending anything to Google.'
+    es_ES: 'Un traductor automático que corre en tu servidor: traduce textos y documentos entre español, inglés y más, sin mandar nada a Google.'
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/LibreTranslate/icon.png
+  tagline:
+    en_US: Your own translator
+    es_ES: Tu propio traductor
+  title:
+    en_US: LibreTranslate
+    es_ES: LibreTranslate
+  tips:
+    before_install:
+      en_US: The first start downloads the language models (several minutes and about 1 GB). Change LT_LOAD_ONLY to choose the languages.
+      es_ES: El primer arranque baja los modelos de idiomas (varios minutos y cerca de 1 GB). Cambia LT_LOAD_ONLY para elegir los idiomas.
+  index: /
+  port_map: '5010'
+  scheme: http
+  store_app_id: libretranslate
+  version: 1.11.0
+  website: https://libretranslate.com
+  repo: https://github.com/LibreTranslate/LibreTranslate
+  support: https://github.com/LibreTranslate/LibreTranslate/issues
+  docs: https://libretranslate.com

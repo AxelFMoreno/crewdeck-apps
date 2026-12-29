@@ -1,0 +1,65 @@
+name: homebox
+services:
+  homebox:
+    container_name: homebox
+    image: ghcr.io/sysadminsmedia/homebox:0.27.1
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    restart: unless-stopped
+    ports:
+    - target: 7745
+      published: '7745'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/data
+      target: /data
+    environment:
+      TZ: $TZ
+      HBOX_OPTIONS_ALLOW_REGISTRATION: 'true'
+      HBOX_OPTIONS_ALLOW_ANALYTICS: 'false'
+      HBOX_AUTH_API_KEY_PEPPER: cambia-esta-clave-por-una-de-al-menos-32-caracteres
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Homebox/icon.png
+    x-casaos:
+      ports:
+      - container: '7745'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.homebox
+  architectures:
+  - amd64
+  - arm64
+  main: homebox
+  author: sysadminsmedia
+  category: Productivity
+  description:
+    en_US: 'A home inventory: what you own, where it is, receipts, warranties, serial numbers and photos, with QR labels for boxes.'
+    es_ES: 'Un inventario de la casa: qué tienes, dónde está, facturas, garantías, números de serie y fotos, con etiquetas QR para las cajas.'
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Homebox/icon.png
+  tagline:
+    en_US: Everything you own, organized
+    es_ES: Todo lo que tienes, ordenado
+  title:
+    en_US: Homebox
+    es_ES: Homebox
+  tips:
+    before_install:
+      en_US: Before installing, change HBOX_AUTH_API_KEY_PEPPER (at least 32 random characters). Create your account on the first visit, then close sign-ups (HBOX_OPTIONS_ALLOW_REGISTRATION=false) and invite
+        your family from the app.
+      es_ES: Antes de instalar cambia HBOX_AUTH_API_KEY_PEPPER (por lo menos 32 caracteres al azar). Crea tu cuenta en la primera visita y luego cierra los registros (HBOX_OPTIONS_ALLOW_REGISTRATION=false)
+        e invita a tu familia desde la app.
+  index: /
+  port_map: '7745'
+  scheme: http
+  store_app_id: homebox
+  version: 0.27.1
+  website: https://homebox.software
+  repo: https://github.com/sysadminsmedia/homebox
+  support: https://github.com/sysadminsmedia/homebox/issues
+  docs: https://homebox.software

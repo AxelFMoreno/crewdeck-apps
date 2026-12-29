@@ -1,0 +1,61 @@
+name: dozzle
+services:
+  dozzle:
+    container_name: dozzle
+    image: amir20/dozzle:v11.6.7
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    restart: unless-stopped
+    ports:
+    - target: 8080
+      published: '8888'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /var/run/docker.sock
+      target: /var/run/docker.sock
+      read_only: true
+    environment:
+      DOZZLE_NO_ANALYTICS: 'true'
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Dozzle/icon.png
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.dozzle
+  architectures:
+  - amd64
+  - arm64
+  main: dozzle
+  author: amir20
+  category: Developer
+  description:
+    en_US: A light page that shows the logs of all your containers in real time, with search and filters. It does not store anything.
+    es_ES: Una página ligera que enseña los registros de todos tus contenedores en tiempo real, con búsqueda y filtros. No guarda nada.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Dozzle/icon.png
+  tagline:
+    en_US: Your containers' logs, live
+    es_ES: Los registros de tus contenedores, en vivo
+  title:
+    en_US: Dozzle
+    es_ES: Dozzle
+  tips:
+    before_install:
+      en_US: 'It reads the Docker socket (read-only) to see every container, and it has no login: keep it at home or behind the Crewdeck gatekeeper.'
+      es_ES: 'Lee el socket de Docker (solo lectura) para ver todos los contenedores y no tiene usuario ni contraseña: déjala en casa o detrás del portero de Crewdeck.'
+  index: /
+  port_map: '8888'
+  scheme: http
+  store_app_id: dozzle
+  version: 11.6.7
+  website: https://dozzle.dev
+  repo: https://github.com/amir20/dozzle
+  support: https://github.com/amir20/dozzle/issues
+  docs: https://dozzle.dev

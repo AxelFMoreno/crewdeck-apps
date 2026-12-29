@@ -1,0 +1,68 @@
+name: pinchflat
+services:
+  pinchflat:
+    container_name: pinchflat
+    image: ghcr.io/kieraneglin/pinchflat:v2025.6.6
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    restart: unless-stopped
+    ports:
+    - target: 8945
+      published: '8945'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/config
+      target: /config
+    - type: bind
+      source: /DATA/Media/YouTube
+      target: /downloads
+    environment:
+      TZ: $TZ
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Pinchflat/icon.png
+    x-casaos:
+      ports:
+      - container: '8945'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+      volumes:
+      - container: /downloads
+        description:
+          en_US: Where videos are saved
+          es_ES: Dónde se guardan los videos
+x-casaos:
+  id: crewdeck.pinchflat
+  architectures:
+  - amd64
+  - arm64
+  main: pinchflat
+  author: kieraneglin
+  category: Downloader
+  description:
+    en_US: Follows YouTube channels and playlists and downloads the new videos by itself (yt-dlp), ready for Jellyfin or Plex, with rules for quality and how long to keep them.
+    es_ES: Sigue canales y listas de YouTube y baja los videos nuevos solo (yt-dlp), listos para Jellyfin o Plex, con reglas de calidad y de cuánto tiempo guardarlos.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Pinchflat/icon.png
+  tagline:
+    en_US: Your YouTube channels, saved at home
+    es_ES: Tus canales de YouTube, guardados en casa
+  title:
+    en_US: Pinchflat
+    es_ES: Pinchflat
+  tips:
+    before_install:
+      en_US: 'It has no login: keep it at home or behind the Crewdeck gatekeeper. Only download what you have the right to keep.'
+      es_ES: 'No tiene usuario ni contraseña: déjala en casa o detrás del portero de Crewdeck. Descarga solo lo que tengas derecho a guardar.'
+  index: /
+  port_map: '8945'
+  scheme: http
+  store_app_id: pinchflat
+  version: 2025.6.6
+  website: https://github.com/kieraneglin/pinchflat
+  repo: https://github.com/kieraneglin/pinchflat
+  support: https://github.com/kieraneglin/pinchflat/issues
+  docs: https://github.com/kieraneglin/pinchflat

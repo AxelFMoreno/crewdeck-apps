@@ -1,0 +1,80 @@
+name: duplicati
+services:
+  duplicati:
+    container_name: duplicati
+    image: lscr.io/linuxserver/duplicati:v2.4.1.2_stable_2026-11-30-ls325
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    restart: unless-stopped
+    ports:
+    - target: 8200
+      published: '8200'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/config
+      target: /config
+    - type: bind
+      source: /DATA/Backup/duplicati
+      target: /backups
+    - type: bind
+      source: /DATA
+      target: /source
+      read_only: true
+    environment:
+      PUID: $PUID
+      PGID: $PGID
+      TZ: $TZ
+      SETTINGS_ENCRYPTION_KEY: cambia-esta-clave-larga
+      DUPLICATI__WEBSERVICE_PASSWORD: cambia-esta-clave
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Duplicati/icon.png
+    x-casaos:
+      ports:
+      - container: '8200'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+      volumes:
+      - container: /source
+        description:
+          en_US: What it can back up (read-only)
+          es_ES: Lo que puede respaldar (solo lectura)
+      - container: /backups
+        description:
+          en_US: Local backup folder
+          es_ES: Carpeta local de respaldos
+x-casaos:
+  id: crewdeck.duplicati
+  architectures:
+  - amd64
+  - arm64
+  main: duplicati
+  author: linuxserver.io
+  category: Backup
+  description:
+    en_US: Encrypted, scheduled backups of your folders to Google Drive, OneDrive, Dropbox, S3, B2, FTP or another disk, all from a web page.
+    es_ES: Respaldos cifrados y programados de tus carpetas a Google Drive, OneDrive, Dropbox, S3, B2, FTP u otro disco, todo desde una página web.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Duplicati/icon.png
+  tagline:
+    en_US: Scheduled backups to the cloud
+    es_ES: Respaldos programados a la nube
+  title:
+    en_US: Duplicati
+    es_ES: Duplicati
+  tips:
+    before_install:
+      en_US: Before installing, change DUPLICATI__WEBSERVICE_PASSWORD (the web login) and SETTINGS_ENCRYPTION_KEY (protects its saved settings).
+      es_ES: Antes de instalar cambia DUPLICATI__WEBSERVICE_PASSWORD (la entrada a la web) y SETTINGS_ENCRYPTION_KEY (protege sus ajustes guardados).
+  index: /
+  port_map: '8200'
+  scheme: http
+  store_app_id: duplicati
+  version: 2.4.1
+  website: https://duplicati.com
+  repo: https://github.com/duplicati/duplicati
+  support: https://github.com/duplicati/duplicati/issues
+  docs: https://duplicati.com

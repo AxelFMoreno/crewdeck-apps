@@ -1,0 +1,63 @@
+name: wallos
+services:
+  wallos:
+    container_name: wallos
+    image: bellamy/wallos:6.2.1
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    restart: unless-stopped
+    ports:
+    - target: 80
+      published: '8282'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/db
+      target: /var/www/html/db
+    - type: bind
+      source: /DATA/AppData/$AppID/logos
+      target: /var/www/html/images/uploads/logos
+    environment:
+      TZ: $TZ
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Wallos/icon.png
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.wallos
+  architectures:
+  - amd64
+  - arm64
+  main: wallos
+  author: ellite
+  category: Finance
+  description:
+    en_US: Keeps track of your subscriptions (streaming, phone, gym, apps…), how much they add up to each month and reminds you before they renew.
+    es_ES: Lleva la cuenta de tus suscripciones (streaming, teléfono, gimnasio, apps…), cuánto suman al mes y te avisa antes de que se renueven.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Wallos/icon.png
+  tagline:
+    en_US: How much your subscriptions cost
+    es_ES: Cuánto te cuestan tus suscripciones
+  title:
+    en_US: Wallos
+    es_ES: Wallos
+  tips:
+    before_install:
+      en_US: Create your account on the first visit.
+      es_ES: Crea tu cuenta en la primera visita.
+  index: /
+  port_map: '8282'
+  scheme: http
+  store_app_id: wallos
+  version: 6.2.1
+  website: https://wallosapp.com
+  repo: https://github.com/ellite/Wallos
+  support: https://github.com/ellite/Wallos/issues
+  docs: https://wallosapp.com

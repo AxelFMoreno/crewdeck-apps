@@ -1,0 +1,63 @@
+name: searxng
+services:
+  searxng:
+    container_name: searxng
+    image: searxng/searxng:2026.12.26-351ea65e1
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    restart: unless-stopped
+    ports:
+    - target: 8080
+      published: '8899'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/config
+      target: /etc/searxng
+    - type: bind
+      source: /DATA/AppData/$AppID/data
+      target: /var/cache/searxng
+    environment:
+      SEARXNG_BASE_URL: http://localhost:8899/
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/SearXNG/icon.png
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.searxng
+  architectures:
+  - amd64
+  - arm64
+  main: searxng
+  author: searxng
+  category: Utilities
+  description:
+    en_US: Searches Google, Bing, DuckDuckGo, Wikipedia and many more at once without tracking you or showing ads. Set it as the search engine of your browser.
+    es_ES: Busca en Google, Bing, DuckDuckGo, Wikipedia y muchos más a la vez, sin rastrearte ni enseñarte anuncios. Ponlo como buscador de tu navegador.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/SearXNG/icon.png
+  tagline:
+    en_US: A private search engine
+    es_ES: Un buscador privado
+  title:
+    en_US: SearXNG
+    es_ES: SearXNG
+  tips:
+    before_install:
+      en_US: Set SEARXNG_BASE_URL to the address you will open it with. Its secret key is created by itself on the first start.
+      es_ES: Pon en SEARXNG_BASE_URL la dirección con la que lo abrirás. Su clave secreta se crea sola en el primer arranque.
+  index: /
+  port_map: '8899'
+  scheme: http
+  store_app_id: searxng
+  version: 2026.12.26
+  website: https://docs.searxng.org
+  repo: https://github.com/searxng/searxng
+  support: https://github.com/searxng/searxng/issues
+  docs: https://docs.searxng.org

@@ -1,0 +1,99 @@
+name: bookstack
+services:
+  bookstack:
+    container_name: bookstack
+    image: lscr.io/linuxserver/bookstack:v26.12.1-ls307
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    restart: unless-stopped
+    ports:
+    - target: 80
+      published: '6875'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/config
+      target: /config
+    environment:
+      PUID: $PUID
+      PGID: $PGID
+      TZ: $TZ
+      APP_URL: http://localhost:6875
+      APP_KEY: base64:Q2FtYmlhRXN0YUNsYXZlUG9yVW5hTnVldmExMjM0NTY=
+      DB_HOST: bookstack-db
+      DB_PORT: '3306'
+      DB_USERNAME: bookstack
+      DB_PASSWORD: cambia-esta-clave
+      DB_DATABASE: bookstack
+    depends_on:
+    - bookstack-db
+    networks:
+    - bookstack
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/BookStack/icon.png
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+  bookstack-db:
+    container_name: bookstack-db
+    image: lscr.io/linuxserver/mariadb:11.8.10-r0-ls245
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/db
+      target: /config
+    environment:
+      PUID: $PUID
+      PGID: $PGID
+      TZ: $TZ
+      MYSQL_ROOT_PASSWORD: cambia-esta-clave-root
+      MYSQL_DATABASE: bookstack
+      MYSQL_USER: bookstack
+      MYSQL_PASSWORD: cambia-esta-clave
+    networks:
+    - bookstack
+networks:
+  bookstack:
+    driver: bridge
+x-casaos:
+  id: crewdeck.bookstack
+  architectures:
+  - amd64
+  - arm64
+  main: bookstack
+  author: linuxserver.io
+  category: Documents
+  description:
+    en_US: 'A simple wiki organized in shelves, books, chapters and pages: manuals, recipes, procedures, home documentation… With a WYSIWYG editor and search.'
+    es_ES: 'Una wiki sencilla ordenada en estantes, libros, capítulos y páginas: manuales, recetas, procedimientos, la documentación de la casa… Con editor visual y búsqueda.'
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/BookStack/icon.png
+  tagline:
+    en_US: Your wiki, organized like books
+    es_ES: Tu wiki, ordenada como libros
+  title:
+    en_US: BookStack
+    es_ES: BookStack
+  tips:
+    before_install:
+      en_US: 'Before installing: set APP_URL to the address you will open it with, change both database passwords (they must match in both services) and APP_KEY (base64: followed by 32 random bytes). First
+        login: admin@admin.com / password — change it right away.'
+      es_ES: 'Antes de instalar: pon en APP_URL la dirección con la que la abrirás, cambia las dos claves de la base de datos (deben coincidir en los dos servicios) y APP_KEY (base64: seguido de 32 bytes
+        al azar). Primera entrada: admin@admin.com / password; cámbiala enseguida.'
+  index: /
+  port_map: '6875'
+  scheme: http
+  store_app_id: bookstack
+  version: 26.12.1
+  website: https://www.bookstackapp.com
+  repo: https://github.com/BookStackApp/BookStack
+  support: https://github.com/BookStackApp/BookStack/issues
+  docs: https://www.bookstackapp.com

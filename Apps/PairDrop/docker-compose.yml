@@ -1,0 +1,60 @@
+name: pairdrop
+services:
+  pairdrop:
+    container_name: pairdrop
+    image: lscr.io/linuxserver/pairdrop:v1.11.3-ls153
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    restart: unless-stopped
+    ports:
+    - target: 3000
+      published: '3011'
+      protocol: tcp
+    environment:
+      PUID: $PUID
+      PGID: $PGID
+      TZ: $TZ
+      RATE_LIMIT: 'false'
+      WS_FALLBACK: 'false'
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/PairDrop/icon.png
+    x-casaos:
+      ports:
+      - container: '3000'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.pairdrop
+  architectures:
+  - amd64
+  - arm64
+  main: pairdrop
+  author: linuxserver.io
+  category: File Sync
+  description:
+    en_US: Send files and text between phones, tablets and computers on your network, from the browser, without accounts or apps.
+    es_ES: Pasa archivos y texto entre teléfonos, tabletas y computadoras de tu red desde el navegador, sin cuentas ni apps.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/PairDrop/icon.png
+  tagline:
+    en_US: Like AirDrop, for every device
+    es_ES: Como AirDrop, para cualquier equipo
+  title:
+    en_US: PairDrop
+    es_ES: PairDrop
+  tips:
+    before_install:
+      en_US: Open it on both devices on the same network and they find each other. Nothing is stored on the server.
+      es_ES: Ábrela en los dos equipos de la misma red y se encuentran solos. No se guarda nada en el servidor.
+  index: /
+  port_map: '3011'
+  scheme: http
+  store_app_id: pairdrop
+  version: 1.11.3
+  website: https://pairdrop.net
+  repo: https://github.com/schlagmichdoch/PairDrop
+  support: https://github.com/schlagmichdoch/PairDrop/issues
+  docs: https://pairdrop.net

@@ -1,0 +1,77 @@
+name: lidarr
+services:
+  lidarr:
+    container_name: lidarr
+    image: lscr.io/linuxserver/lidarr:3.1.6.5079-ls54
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    restart: unless-stopped
+    ports:
+    - target: 8686
+      published: '8686'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/config
+      target: /config
+    - type: bind
+      source: /DATA/Media/Music
+      target: /music
+    - type: bind
+      source: /DATA/Downloads
+      target: /downloads
+    environment:
+      PUID: $PUID
+      PGID: $PGID
+      TZ: $TZ
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Lidarr/icon.png
+    x-casaos:
+      ports:
+      - container: '8686'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+      volumes:
+      - container: /music
+        description:
+          en_US: Music library
+          es_ES: Biblioteca de música
+      - container: /downloads
+        description:
+          en_US: Downloads folder
+          es_ES: Carpeta de descargas
+x-casaos:
+  id: crewdeck.lidarr
+  architectures:
+  - amd64
+  - arm64
+  main: lidarr
+  author: linuxserver.io
+  category: Downloader
+  description:
+    en_US: Follows your favourite artists, gets their new albums through your download client and organizes them for Navidrome or Jellyfin.
+    es_ES: Sigue a tus artistas favoritos, consigue sus discos nuevos con tu cliente de descargas y los ordena para Navidrome o Jellyfin.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Lidarr/icon.png
+  tagline:
+    en_US: Your music collection, complete
+    es_ES: Tu colección de música, completa
+  title:
+    en_US: Lidarr
+    es_ES: Lidarr
+  tips:
+    before_install:
+      en_US: Set a login on the first visit (Settings → General → Authentication), above all if you open it outside home.
+      es_ES: En la primera visita pon usuario y contraseña (Settings → General → Authentication), sobre todo si la abres desde fuera de casa.
+  index: /
+  port_map: '8686'
+  scheme: http
+  store_app_id: lidarr
+  version: 3.1.6
+  website: https://lidarr.audio
+  repo: https://github.com/Lidarr/Lidarr
+  support: https://github.com/Lidarr/Lidarr/issues
+  docs: https://lidarr.audio

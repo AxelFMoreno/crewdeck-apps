@@ -1,0 +1,62 @@
+name: trilium
+services:
+  trilium:
+    container_name: trilium
+    image: triliumnext/trilium:v0.109.0
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    restart: unless-stopped
+    ports:
+    - target: 8080
+      published: '8099'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/data
+      target: /home/node/trilium-data
+    environment:
+      TZ: $TZ
+      USER_UID: $PUID
+      USER_GID: $PGID
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Trilium/icon.png
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.trilium
+  architectures:
+  - amd64
+  - arm64
+  main: trilium
+  author: TriliumNext
+  category: Notes
+  description:
+    en_US: Hierarchical notes with rich text, code, diagrams, maps and relations between notes. Encrypt the notes you choose and sync with the desktop app.
+    es_ES: Notas en árbol con texto enriquecido, código, diagramas, mapas y relaciones entre notas. Cifra las notas que elijas y sincroniza con la app de escritorio.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Trilium/icon.png
+  tagline:
+    en_US: Notes as your second brain
+    es_ES: Notas como tu segundo cerebro
+  title:
+    en_US: Trilium Notes
+    es_ES: Trilium Notes
+  tips:
+    before_install:
+      en_US: On the first visit choose «new document» and set its password.
+      es_ES: En la primera visita elige «nuevo documento» y pon su contraseña.
+  index: /
+  port_map: '8099'
+  scheme: http
+  store_app_id: trilium
+  version: 0.109.0
+  website: https://triliumnotes.org
+  repo: https://github.com/TriliumNext/Trilium
+  support: https://github.com/TriliumNext/Trilium/issues
+  docs: https://triliumnotes.org

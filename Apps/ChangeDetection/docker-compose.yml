@@ -1,0 +1,62 @@
+name: changedetection
+services:
+  changedetection:
+    container_name: changedetection
+    image: ghcr.io/dgtlmoon/changedetection.io:0.71.5
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    restart: unless-stopped
+    ports:
+    - target: 5000
+      published: '5050'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/datastore
+      target: /datastore
+    environment:
+      PUID: $PUID
+      PGID: $PGID
+      TZ: $TZ
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/ChangeDetection/icon.png
+    x-casaos:
+      ports:
+      - container: '5000'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.changedetection
+  architectures:
+  - amd64
+  - arm64
+  main: changedetection
+  author: dgtlmoon
+  category: Utilities
+  description:
+    en_US: 'Watches web pages and tells you when they change: prices, stock, news, government notices… Alerts through ntfy, Telegram, email and many more.'
+    es_ES: 'Vigila páginas web y te avisa cuando cambian: precios, existencias, noticias, avisos de gobierno… Avisos por ntfy, Telegram, correo y muchos más.'
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/ChangeDetection/icon.png
+  tagline:
+    en_US: Know when a web page changes
+    es_ES: Entérate cuando una página cambia
+  title:
+    en_US: changedetection.io
+    es_ES: changedetection.io
+  tips:
+    before_install:
+      en_US: Set a password in Settings → General, above all if you open it outside home.
+      es_ES: Pon una contraseña en Settings → General, sobre todo si la abres desde fuera de casa.
+  index: /
+  port_map: '5050'
+  scheme: http
+  store_app_id: changedetection
+  version: 0.71.5
+  website: https://changedetection.io
+  repo: https://github.com/dgtlmoon/changedetection.io
+  support: https://github.com/dgtlmoon/changedetection.io/issues
+  docs: https://changedetection.io

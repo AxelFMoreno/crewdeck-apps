@@ -1,0 +1,106 @@
+name: rustdesk
+services:
+  hbbs:
+    container_name: rustdesk-hbbs
+    image: rustdesk/rustdesk-server:1.1.16
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    restart: unless-stopped
+    ports:
+    - target: 21115
+      published: '21115'
+      protocol: tcp
+    - target: 21116
+      published: '21116'
+      protocol: tcp
+    - target: 21116
+      published: '21116'
+      protocol: udp
+    - target: 21118
+      published: '21118'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/data
+      target: /root
+    command:
+    - hbbs
+    depends_on:
+    - hbbr
+    networks:
+    - rustdesk
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/RustDesk/icon.png
+    x-casaos:
+      ports:
+      - container: '21116'
+        description:
+          en_US: ID server (TCP and UDP)
+          es_ES: Servidor de ID (TCP y UDP)
+  hbbr:
+    container_name: rustdesk-hbbr
+    image: rustdesk/rustdesk-server:1.1.16
+    deploy:
+      resources:
+        reservations:
+          memory: 32M
+    restart: unless-stopped
+    ports:
+    - target: 21117
+      published: '21117'
+      protocol: tcp
+    - target: 21119
+      published: '21119'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/data
+      target: /root
+    command:
+    - hbbr
+    networks:
+    - rustdesk
+    x-casaos:
+      ports:
+      - container: '21117'
+        description:
+          en_US: Relay
+          es_ES: Relevo
+networks:
+  rustdesk:
+    driver: bridge
+x-casaos:
+  id: crewdeck.rustdesk
+  architectures:
+  - amd64
+  - arm64
+  main: hbbs
+  author: RustDesk
+  category: Network
+  description:
+    en_US: 'The ID and relay server for the RustDesk app (like TeamViewer or AnyDesk): help your family from anywhere with your own server.'
+    es_ES: 'El servidor de ID y relevo para la app RustDesk (como TeamViewer o AnyDesk): ayuda a tu familia desde cualquier lugar con tu propio servidor.'
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/RustDesk/icon.png
+  tagline:
+    en_US: Your own remote desktop server
+    es_ES: Tu propio servidor de escritorio remoto
+  title:
+    en_US: RustDesk Server
+    es_ES: Servidor de RustDesk
+  tips:
+    before_install:
+      en_US: It is not a web page. In each RustDesk app go to Settings → Network → ID/Relay server and write this computer's address and the key from data/id_ed25519.pub (created on the first start). To
+        use it from outside open TCP 21115–21119 and UDP 21116 on your router.
+      es_ES: No es una página web. En cada app RustDesk ve a Ajustes → Red → Servidor de ID/relevo y escribe la dirección de este equipo y la clave de data/id_ed25519.pub (se crea en el primer arranque).
+        Para usarlo desde fuera abre en tu módem TCP 21115–21119 y UDP 21116.
+  index: /
+  port_map: ''
+  scheme: http
+  store_app_id: rustdesk
+  version: 1.1.16
+  website: https://rustdesk.com
+  repo: https://github.com/rustdesk/rustdesk-server
+  support: https://github.com/rustdesk/rustdesk-server/issues
+  docs: https://rustdesk.com

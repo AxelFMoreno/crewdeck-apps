@@ -1,0 +1,93 @@
+name: kopia
+services:
+  kopia:
+    container_name: kopia
+    image: kopia/kopia:0.23.1
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    restart: unless-stopped
+    ports:
+    - target: 51515
+      published: '51515'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/config
+      target: /app/config
+    - type: bind
+      source: /DATA/AppData/$AppID/cache
+      target: /app/cache
+    - type: bind
+      source: /DATA/AppData/$AppID/logs
+      target: /app/logs
+    - type: bind
+      source: /DATA
+      target: /data
+      read_only: true
+    - type: bind
+      source: /DATA/Backup/kopia
+      target: /repository
+    environment:
+      KOPIA_PASSWORD: cambia-esta-clave-del-repositorio
+      KOPIA_SERVER_USERNAME: admin
+      KOPIA_SERVER_PASSWORD: cambia-esta-clave
+      TZ: $TZ
+      USER: admin
+    hostname: kopia
+    command:
+    - server
+    - start
+    - --insecure
+    - --disable-csrf-token-checks
+    - --address=0.0.0.0:51515
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Kopia/icon.png
+    x-casaos:
+      ports:
+      - container: '51515'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+      volumes:
+      - container: /data
+        description:
+          en_US: What it can back up (read-only)
+          es_ES: Lo que puede respaldar (solo lectura)
+      - container: /repository
+        description:
+          en_US: Where backups are stored
+          es_ES: Dónde se guardan los respaldos
+x-casaos:
+  id: crewdeck.kopia
+  architectures:
+  - amd64
+  - arm64
+  main: kopia
+  author: kopia
+  category: Backup
+  description:
+    en_US: Backs up your folders with encryption, compression and deduplication to a disk or to the cloud (S3, B2, Google Drive through rclone, WebDAV…). Restore any earlier version.
+    es_ES: Respalda tus carpetas con cifrado, compresión y deduplicación en un disco o en la nube (S3, B2, Google Drive con rclone, WebDAV…). Puedes recuperar cualquier versión anterior.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Kopia/icon.png
+  tagline:
+    en_US: Encrypted backups, with versions
+    es_ES: Respaldos cifrados, con versiones
+  title:
+    en_US: Kopia
+    es_ES: Kopia
+  tips:
+    before_install:
+      en_US: 'Before installing, change KOPIA_SERVER_PASSWORD (the web login, user admin) and KOPIA_PASSWORD (the key of the repository: if you lose it, the backups cannot be read).'
+      es_ES: 'Antes de instalar cambia KOPIA_SERVER_PASSWORD (la entrada a la web, usuario admin) y KOPIA_PASSWORD (la clave del repositorio: si la pierdes, los respaldos no se pueden leer).'
+  index: /
+  port_map: '51515'
+  scheme: http
+  store_app_id: kopia
+  version: 0.23.1
+  website: https://kopia.io
+  repo: https://github.com/kopia/kopia
+  support: https://github.com/kopia/kopia/issues
+  docs: https://kopia.io/docs/

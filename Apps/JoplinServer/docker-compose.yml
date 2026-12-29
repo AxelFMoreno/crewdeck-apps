@@ -1,0 +1,89 @@
+name: joplin
+services:
+  joplin:
+    container_name: joplin
+    image: joplin/server:3.8.1
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    restart: unless-stopped
+    ports:
+    - target: 22300
+      published: '22300'
+      protocol: tcp
+    environment:
+      APP_BASE_URL: http://localhost:22300
+      APP_PORT: '22300'
+      DB_CLIENT: pg
+      POSTGRES_HOST: joplin-db
+      POSTGRES_PORT: '5432'
+      POSTGRES_DATABASE: joplin
+      POSTGRES_USER: joplin
+      POSTGRES_PASSWORD: cambia-esta-clave
+    depends_on:
+    - joplin-db
+    networks:
+    - joplin
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/JoplinServer/icon.png
+    x-casaos:
+      ports:
+      - container: '22300'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+  joplin-db:
+    container_name: joplin-db
+    image: postgres:16.16-alpine
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/db
+      target: /var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: joplin
+      POSTGRES_USER: joplin
+      POSTGRES_PASSWORD: cambia-esta-clave
+    networks:
+    - joplin
+networks:
+  joplin:
+    driver: bridge
+x-casaos:
+  id: crewdeck.joplin
+  architectures:
+  - amd64
+  - arm64
+  main: joplin
+  author: laurent22
+  category: Notes
+  description:
+    en_US: 'The sync server for the Joplin note apps (Android, iPhone, Windows, Mac, Linux): your notes and notebooks in sync on every device, without third-party clouds.'
+    es_ES: 'El servidor de sincronización de las apps de notas Joplin (Android, iPhone, Windows, Mac, Linux): tus notas y libretas al día en todos tus equipos, sin nubes ajenas.'
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/JoplinServer/icon.png
+  tagline:
+    en_US: Sync your Joplin notes at home
+    es_ES: Sincroniza tus notas de Joplin en casa
+  title:
+    en_US: Joplin Server
+    es_ES: Joplin Server
+  tips:
+    before_install:
+      en_US: 'Before installing, set APP_BASE_URL to the address the apps will use and change POSTGRES_PASSWORD in both services. First login: admin@localhost / admin — change it right away. Joplin Server
+        has a personal-use license.'
+      es_ES: 'Antes de instalar pon en APP_BASE_URL la dirección que usarán las apps y cambia POSTGRES_PASSWORD en los dos servicios. Primera entrada: admin@localhost / admin; cámbiala enseguida. Joplin
+        Server tiene licencia de uso personal.'
+  index: /
+  port_map: '22300'
+  scheme: http
+  store_app_id: joplin
+  version: 3.8.1
+  website: https://joplinapp.org
+  repo: https://github.com/laurent22/joplin
+  support: https://github.com/laurent22/joplin/issues
+  docs: https://joplinapp.org

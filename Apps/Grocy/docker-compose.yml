@@ -1,0 +1,62 @@
+name: grocy
+services:
+  grocy:
+    container_name: grocy
+    image: lscr.io/linuxserver/grocy:v4.8.0-ls355
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    restart: unless-stopped
+    ports:
+    - target: 80
+      published: '9283'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/config
+      target: /config
+    environment:
+      PUID: $PUID
+      PGID: $PGID
+      TZ: $TZ
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Grocy/icon.png
+    x-casaos:
+      ports:
+      - container: '80'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.grocy
+  architectures:
+  - amd64
+  - arm64
+  main: grocy
+  author: linuxserver.io
+  category: Productivity
+  description:
+    en_US: Know what you have at home and when it expires, make the shopping list by itself, plan meals and keep track of chores and batteries.
+    es_ES: Sabe qué tienes en casa y cuándo caduca, arma la lista del súper sola, planea comidas y lleva el control de tareas de la casa y pilas.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Grocy/icon.png
+  tagline:
+    en_US: Your pantry and home, under control
+    es_ES: Tu despensa y tu casa, bajo control
+  title:
+    en_US: Grocy
+    es_ES: Grocy
+  tips:
+    before_install:
+      en_US: 'First login: admin / admin — change the password right away (top right → user).'
+      es_ES: 'Primera entrada: admin / admin; cambia la contraseña enseguida (arriba a la derecha → usuario).'
+  index: /
+  port_map: '9283'
+  scheme: http
+  store_app_id: grocy
+  version: 4.8.0
+  website: https://grocy.info
+  repo: https://github.com/grocy/grocy
+  support: https://github.com/grocy/grocy/issues
+  docs: https://grocy.info

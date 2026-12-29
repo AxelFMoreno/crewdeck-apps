@@ -1,0 +1,77 @@
+name: bazarr
+services:
+  bazarr:
+    container_name: bazarr
+    image: lscr.io/linuxserver/bazarr:v1.6.3-ls378
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    restart: unless-stopped
+    ports:
+    - target: 6767
+      published: '6767'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/config
+      target: /config
+    - type: bind
+      source: /DATA/Media/Movies
+      target: /movies
+    - type: bind
+      source: /DATA/Media/TV Shows
+      target: /tv
+    environment:
+      PUID: $PUID
+      PGID: $PGID
+      TZ: $TZ
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Bazarr/icon.png
+    x-casaos:
+      ports:
+      - container: '6767'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+      volumes:
+      - container: /movies
+        description:
+          en_US: Movies folder
+          es_ES: Carpeta de películas
+      - container: /tv
+        description:
+          en_US: Series folder
+          es_ES: Carpeta de series
+x-casaos:
+  id: crewdeck.bazarr
+  architectures:
+  - amd64
+  - arm64
+  main: bazarr
+  author: linuxserver.io
+  category: Downloader
+  description:
+    en_US: Finds and downloads subtitles in your languages for the movies and series of Radarr and Sonarr, and keeps them up to date.
+    es_ES: Busca y descarga subtítulos en tus idiomas para las películas y series de Radarr y Sonarr, y los mantiene al día.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Bazarr/icon.png
+  tagline:
+    en_US: Subtitles for everything, automatically
+    es_ES: Subtítulos para todo, solos
+  title:
+    en_US: Bazarr
+    es_ES: Bazarr
+  tips:
+    before_install:
+      en_US: Connect it to Radarr and Sonarr in Settings, and set a login (Settings → General → Security), above all if you open it outside home.
+      es_ES: Conéctala a Radarr y Sonarr en Settings y pon usuario y contraseña (Settings → General → Security), sobre todo si la abres desde fuera de casa.
+  index: /
+  port_map: '6767'
+  scheme: http
+  store_app_id: bazarr
+  version: 1.6.3
+  website: https://www.bazarr.media
+  repo: https://github.com/morpheus65535/bazarr
+  support: https://github.com/morpheus65535/bazarr/issues
+  docs: https://www.bazarr.media

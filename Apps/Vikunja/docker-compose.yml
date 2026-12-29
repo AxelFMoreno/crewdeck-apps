@@ -1,0 +1,70 @@
+name: vikunja
+services:
+  vikunja:
+    container_name: vikunja
+    image: vikunja/vikunja:2.9.1
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    restart: unless-stopped
+    ports:
+    - target: 3456
+      published: '3456'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/files
+      target: /app/vikunja/files
+    - type: bind
+      source: /DATA/AppData/$AppID/db
+      target: /db
+    environment:
+      VIKUNJA_SERVICE_PUBLICURL: http://localhost:3456/
+      VIKUNJA_SERVICE_SECRET: cambia-este-secreto-largo
+      VIKUNJA_DATABASE_TYPE: sqlite
+      VIKUNJA_DATABASE_PATH: /db/vikunja.db
+      VIKUNJA_SERVICE_TIMEZONE: $TZ
+    user: 0:0
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Vikunja/icon.png
+    x-casaos:
+      ports:
+      - container: '3456'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.vikunja
+  architectures:
+  - amd64
+  - arm64
+  main: vikunja
+  author: vikunja
+  category: Productivity
+  description:
+    en_US: To-do lists, projects, kanban boards, Gantt and reminders, shared with your family or team. Apps for Android and iPhone.
+    es_ES: Listas de pendientes, proyectos, tableros kanban, Gantt y recordatorios, compartidos con tu familia o equipo. Con apps para Android y iPhone.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Vikunja/icon.png
+  tagline:
+    en_US: Tasks and lists, your way
+    es_ES: Tareas y listas, a tu manera
+  title:
+    en_US: Vikunja
+    es_ES: Vikunja
+  tips:
+    before_install:
+      en_US: Before installing, set VIKUNJA_SERVICE_PUBLICURL to the address you will open it with and change VIKUNJA_SERVICE_SECRET. Create your account on the first visit; afterwards you can close sign-ups
+        (VIKUNJA_SERVICE_ENABLEREGISTRATION=false).
+      es_ES: Antes de instalar pon en VIKUNJA_SERVICE_PUBLICURL la dirección con la que la abrirás y cambia VIKUNJA_SERVICE_SECRET. Crea tu cuenta en la primera visita; después puedes cerrar los registros
+        (VIKUNJA_SERVICE_ENABLEREGISTRATION=false).
+  index: /
+  port_map: '3456'
+  scheme: http
+  store_app_id: vikunja
+  version: 2.9.1
+  website: https://vikunja.io
+  repo: https://github.com/go-vikunja/vikunja
+  support: https://github.com/go-vikunja/vikunja/issues
+  docs: https://vikunja.io

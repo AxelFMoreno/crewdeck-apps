@@ -1,0 +1,60 @@
+name: beszel
+services:
+  beszel:
+    container_name: beszel
+    image: henrygd/beszel:0.21.2
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    restart: unless-stopped
+    ports:
+    - target: 8090
+      published: '8093'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/data
+      target: /beszel_data
+    environment:
+      TZ: $TZ
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Beszel/icon.png
+    x-casaos:
+      ports:
+      - container: '8090'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.beszel
+  architectures:
+  - amd64
+  - arm64
+  main: beszel
+  author: henrygd
+  category: Utilities
+  description:
+    en_US: CPU, memory, disk, network, temperature and containers of your computers, with history, charts and alerts. Very light.
+    es_ES: Procesador, memoria, disco, red, temperatura y contenedores de tus equipos, con historial, gráficas y avisos. Muy ligero.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Beszel/icon.png
+  tagline:
+    en_US: Light monitoring for your computers
+    es_ES: Monitoreo ligero de tus equipos
+  title:
+    en_US: Beszel
+    es_ES: Beszel
+  tips:
+    before_install:
+      en_US: 'This is the panel: create your account on the first visit, then «Add system» gives you the agent compose; paste it in Crewdeck → Store → From compose.yml on each computer to watch.'
+      es_ES: 'Este es el panel: crea tu cuenta en la primera visita y luego «Add system» te da el compose del agente; pégalo en Crewdeck → Tienda → Desde compose.yml en cada equipo que quieras vigilar.'
+  index: /
+  port_map: '8093'
+  scheme: http
+  store_app_id: beszel
+  version: 0.21.2
+  website: https://beszel.dev
+  repo: https://github.com/henrygd/beszel
+  support: https://github.com/henrygd/beszel/issues
+  docs: https://beszel.dev

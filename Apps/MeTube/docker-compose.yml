@@ -1,0 +1,67 @@
+name: metube
+services:
+  metube:
+    container_name: metube
+    image: ghcr.io/alexta69/metube:2026.12.25
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    restart: unless-stopped
+    ports:
+    - target: 8081
+      published: '8081'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/Downloads/metube
+      target: /downloads
+    environment:
+      UID: $PUID
+      GID: $PGID
+      TZ: $TZ
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/MeTube/icon.png
+    x-casaos:
+      ports:
+      - container: '8081'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+      volumes:
+      - container: /downloads
+        description:
+          en_US: Where downloads are saved
+          es_ES: Dónde se guardan las descargas
+x-casaos:
+  id: crewdeck.metube
+  architectures:
+  - amd64
+  - arm64
+  main: metube
+  author: alexta69
+  category: Downloader
+  description:
+    en_US: A simple web page to download videos or audio from YouTube and hundreds of other sites (it uses yt-dlp). Paste the link, choose quality and that is it.
+    es_ES: Una página sencilla para bajar video o audio de YouTube y cientos de sitios más (usa yt-dlp). Pegas el enlace, eliges la calidad y listo.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/MeTube/icon.png
+  tagline:
+    en_US: Save videos and music from the web
+    es_ES: Guarda videos y música de la web
+  title:
+    en_US: MeTube
+    es_ES: MeTube
+  tips:
+    before_install:
+      en_US: 'It has no login: do not open it outside home without the Crewdeck gatekeeper. Only download what you have the right to keep.'
+      es_ES: 'No tiene usuario ni contraseña: no la abras fuera de casa sin el portero de Crewdeck. Descarga solo lo que tengas derecho a guardar.'
+  index: /
+  port_map: '8081'
+  scheme: http
+  store_app_id: metube
+  version: 2026.12.25
+  website: https://github.com/alexta69/metube
+  repo: https://github.com/alexta69/metube
+  support: https://github.com/alexta69/metube/issues
+  docs: https://github.com/alexta69/metube

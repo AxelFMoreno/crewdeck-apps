@@ -1,0 +1,67 @@
+name: mosquitto
+services:
+  mosquitto:
+    container_name: mosquitto
+    image: eclipse-mosquitto:2.0.23
+    deploy:
+      resources:
+        reservations:
+          memory: 32M
+    restart: unless-stopped
+    ports:
+    - target: 1883
+      published: '1883'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/data
+      target: /mosquitto/data
+    - type: bind
+      source: /DATA/AppData/$AppID/log
+      target: /mosquitto/log
+    environment:
+      TZ: $TZ
+    command:
+    - mosquitto
+    - -c
+    - /mosquitto-no-auth.conf
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Mosquitto/icon.png
+    x-casaos:
+      ports:
+      - container: '1883'
+        description:
+          en_US: MQTT port
+          es_ES: Puerto MQTT
+x-casaos:
+  id: crewdeck.mosquitto
+  architectures:
+  - amd64
+  - arm64
+  main: mosquitto
+  author: Eclipse Foundation
+  category: Home Automation
+  description:
+    en_US: 'A light MQTT broker: the meeting point where sensors, Zigbee2MQTT, Home Assistant, Node-RED and ESPHome devices exchange messages.'
+    es_ES: 'Un servidor MQTT ligero: el punto de encuentro donde sensores, Zigbee2MQTT, Home Assistant, Node-RED y equipos ESPHome se pasan mensajes.'
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Mosquitto/icon.png
+  tagline:
+    en_US: The MQTT broker for your home
+    es_ES: El servidor MQTT de tu casa
+  title:
+    en_US: Mosquitto
+    es_ES: Mosquitto
+  tips:
+    before_install:
+      en_US: 'It starts without a password so devices can connect easily: use it only inside your home network and do not open port 1883 to the internet.'
+      es_ES: 'Arranca sin contraseña para que los equipos se conecten fácil: úsalo solo dentro de la red de tu casa y no abras el puerto 1883 a internet.'
+  index: /
+  port_map: ''
+  scheme: http
+  store_app_id: mosquitto
+  version: 2.0.23
+  website: https://mosquitto.org
+  repo: https://github.com/eclipse-mosquitto/mosquitto
+  support: https://github.com/eclipse-mosquitto/mosquitto/issues
+  docs: https://mosquitto.org

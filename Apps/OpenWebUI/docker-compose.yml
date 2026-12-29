@@ -1,0 +1,81 @@
+name: open-webui
+services:
+  open-webui:
+    container_name: open-webui
+    image: ghcr.io/open-webui/open-webui:v0.14.3
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    restart: unless-stopped
+    ports:
+    - target: 8080
+      published: '3010'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/data
+      target: /app/backend/data
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+      TZ: $TZ
+    depends_on:
+    - ollama
+    networks:
+    - open-webui
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/OpenWebUI/icon.png
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+  ollama:
+    container_name: ollama
+    image: ollama/ollama:0.40.26
+    deploy:
+      resources:
+        reservations:
+          memory: 1024M
+    restart: unless-stopped
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/ollama
+      target: /root/.ollama
+    networks:
+    - open-webui
+networks:
+  open-webui:
+    driver: bridge
+x-casaos:
+  id: crewdeck.open-webui
+  architectures:
+  - amd64
+  - arm64
+  main: open-webui
+  author: open-webui
+  category: AI
+  description:
+    en_US: Chat with open AI models (Llama, Qwen, Gemma, Mistral…) that run on your own server with Ollama. Nothing leaves your home. Download models from Settings → Models.
+    es_ES: Chatea con modelos de IA abiertos (Llama, Qwen, Gemma, Mistral…) que corren en tu propio servidor con Ollama. Nada sale de tu casa. Los modelos se descargan desde Ajustes → Modelos.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/OpenWebUI/icon.png
+  tagline:
+    en_US: Your own ChatGPT, at home
+    es_ES: Tu propio ChatGPT, en casa
+  title:
+    en_US: Open WebUI + Ollama
+    es_ES: Open WebUI + Ollama
+  tips:
+    before_install:
+      en_US: 'The first account you create becomes the administrator. Models need memory: a 3–4B model runs with 8 GB of RAM; bigger ones need more RAM or a GPU.'
+      es_ES: 'La primera cuenta que crees será la de administrador. Los modelos piden memoria: uno de 3–4B va bien con 8 GB de RAM; los más grandes piden más RAM o una tarjeta gráfica.'
+  index: /
+  port_map: '3010'
+  scheme: http
+  store_app_id: open-webui
+  version: 0.14.3
+  website: https://openwebui.com
+  repo: https://github.com/open-webui/open-webui
+  support: https://github.com/open-webui/open-webui/issues
+  docs: https://docs.openwebui.com

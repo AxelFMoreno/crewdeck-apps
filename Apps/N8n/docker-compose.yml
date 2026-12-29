@@ -1,0 +1,65 @@
+name: n8n
+services:
+  n8n:
+    container_name: n8n
+    image: n8nio/n8n:3.8.2
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    restart: unless-stopped
+    ports:
+    - target: 5678
+      published: '5678'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/data
+      target: /home/node/.n8n
+    environment:
+      TZ: $TZ
+      GENERIC_TIMEZONE: $TZ
+      N8N_SECURE_COOKIE: 'false'
+      N8N_USER_FOLDER: /home/node
+      N8N_DIAGNOSTICS_ENABLED: 'false'
+    user: 0:0
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/N8n/icon.png
+    x-casaos:
+      ports:
+      - container: '5678'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.n8n
+  architectures:
+  - amd64
+  - arm64
+  main: n8n
+  author: n8n
+  category: Productivity
+  description:
+    en_US: Connect hundreds of services (Gmail, Telegram, Google Sheets, Home Assistant, webhooks, AI…) in visual workflows that run by themselves.
+    es_ES: Conecta cientos de servicios (Gmail, Telegram, Google Sheets, Home Assistant, webhooks, IA…) en flujos visuales que se ejecutan solos.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/N8n/icon.png
+  tagline:
+    en_US: Automate everything, visually
+    es_ES: Automatiza todo, de forma visual
+  title:
+    en_US: n8n
+    es_ES: n8n
+  tips:
+    before_install:
+      en_US: 'The first visit asks you to create the owner account. It goes over plain HTTP: to open it outside home use the Crewdeck gatekeeper or tunnel.'
+      es_ES: 'La primera visita te pide crear la cuenta de dueño. Va por HTTP simple: para abrirla fuera de casa usa el portero o el túnel de Crewdeck.'
+  index: /
+  port_map: '5678'
+  scheme: http
+  store_app_id: n8n
+  version: 3.8.2
+  website: https://n8n.io
+  repo: https://github.com/n8n-io/n8n
+  support: https://github.com/n8n-io/n8n/issues
+  docs: https://docs.n8n.io

@@ -1,0 +1,64 @@
+name: code-server
+services:
+  code-server:
+    container_name: code-server
+    image: lscr.io/linuxserver/code-server:4.151.0-ls387
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    restart: unless-stopped
+    ports:
+    - target: 8443
+      published: '8444'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/config
+      target: /config
+    environment:
+      PUID: $PUID
+      PGID: $PGID
+      TZ: $TZ
+      PASSWORD: cambia-esta-clave
+      DEFAULT_WORKSPACE: /config/workspace
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/CodeServer/icon.png
+    x-casaos:
+      ports:
+      - container: '8443'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.code-server
+  architectures:
+  - amd64
+  - arm64
+  main: code-server
+  author: linuxserver.io
+  category: Developer
+  description:
+    en_US: 'Visual Studio Code running on your server: program from any computer or tablet with a browser, with extensions and terminal.'
+    es_ES: 'Visual Studio Code corriendo en tu servidor: programa desde cualquier computadora o tableta con navegador, con extensiones y terminal.'
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/CodeServer/icon.png
+  tagline:
+    en_US: VS Code in your browser
+    es_ES: VS Code en tu navegador
+  title:
+    en_US: code-server
+    es_ES: code-server
+  tips:
+    before_install:
+      en_US: 'Change PASSWORD before installing: whoever enters gets a terminal inside the container.'
+      es_ES: 'Cambia PASSWORD antes de instalar: quien entre tiene una terminal dentro del contenedor.'
+  index: /
+  port_map: '8444'
+  scheme: http
+  store_app_id: code-server
+  version: 4.151.0
+  website: https://coder.com/docs/code-server
+  repo: https://github.com/coder/code-server
+  support: https://github.com/coder/code-server/issues
+  docs: https://coder.com/docs/code-server

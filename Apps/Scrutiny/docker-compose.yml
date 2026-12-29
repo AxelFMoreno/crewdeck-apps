@@ -1,0 +1,68 @@
+name: scrutiny
+services:
+  scrutiny:
+    container_name: scrutiny
+    image: ghcr.io/analogj/scrutiny:v0.11.0-omnibus
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    restart: unless-stopped
+    ports:
+    - target: 8080
+      published: '8072'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/config
+      target: /opt/scrutiny/config
+    - type: bind
+      source: /DATA/AppData/$AppID/influxdb
+      target: /opt/scrutiny/influxdb
+    - type: bind
+      source: /run/udev
+      target: /run/udev
+      read_only: true
+    environment:
+      TZ: $TZ
+    privileged: true
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Scrutiny/icon.png
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.scrutiny
+  architectures:
+  - amd64
+  - arm64
+  main: scrutiny
+  author: AnalogJ
+  category: Utilities
+  description:
+    en_US: Reads the SMART data of every disk, shows its health and temperature over time and warns you before a disk fails.
+    es_ES: Lee los datos SMART de cada disco, enseña su salud y temperatura en el tiempo y te avisa antes de que un disco falle.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Scrutiny/icon.png
+  tagline:
+    en_US: Know your disks are healthy
+    es_ES: Sabe si tus discos están sanos
+  title:
+    en_US: Scrutiny
+    es_ES: Scrutiny
+  tips:
+    before_install:
+      en_US: It runs privileged to read the disks directly. The first scan takes a few minutes; add notifications (ntfy, Telegram…) in config/scrutiny.yaml.
+      es_ES: Corre con privilegios para leer los discos directamente. El primer escaneo tarda unos minutos; los avisos (ntfy, Telegram…) se ponen en config/scrutiny.yaml.
+  index: /
+  port_map: '8072'
+  scheme: http
+  store_app_id: scrutiny
+  version: 0.11.0
+  website: https://github.com/AnalogJ/scrutiny
+  repo: https://github.com/AnalogJ/scrutiny
+  support: https://github.com/AnalogJ/scrutiny/issues
+  docs: https://github.com/AnalogJ/scrutiny

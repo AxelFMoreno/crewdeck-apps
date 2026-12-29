@@ -1,0 +1,78 @@
+name: wg-easy
+services:
+  wg-easy:
+    container_name: wg-easy
+    image: ghcr.io/wg-easy/wg-easy:15.5.0
+    deploy:
+      resources:
+        reservations:
+          memory: 64M
+    restart: unless-stopped
+    ports:
+    - target: 51820
+      published: '51820'
+      protocol: udp
+    - target: 51821
+      published: '51821'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/config
+      target: /etc/wireguard
+    - type: bind
+      source: /lib/modules
+      target: /lib/modules
+      read_only: true
+    environment:
+      INSECURE: 'true'
+      TZ: $TZ
+    cap_add:
+    - NET_ADMIN
+    - SYS_MODULE
+    sysctls:
+      net.ipv4.ip_forward: '1'
+      net.ipv4.conf.all.src_valid_mark: '1'
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/WgEasy/icon.png
+    x-casaos:
+      ports:
+      - container: '51821'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+      - container: '51820'
+        description:
+          en_US: WireGuard (UDP)
+          es_ES: WireGuard (UDP)
+x-casaos:
+  id: crewdeck.wg-easy
+  architectures:
+  - amd64
+  - arm64
+  main: wg-easy
+  author: wg-easy
+  category: Network
+  description:
+    en_US: 'A WireGuard VPN server with a web page to create clients and show their QR code. For advanced users: Crewdeck already has its own VPN.'
+    es_ES: 'Un servidor VPN WireGuard con página web para crear clientes y enseñar su código QR. Para usuarios avanzados: Crewdeck ya tiene su propia VPN.'
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/WgEasy/icon.png
+  tagline:
+    en_US: Your own VPN in minutes
+    es_ES: Tu propia VPN en minutos
+  title:
+    en_US: WireGuard Easy
+    es_ES: WireGuard Easy
+  tips:
+    before_install:
+      en_US: To use it from outside you must open UDP port 51820 on your router. The first visit asks you to create the administrator account; the web page goes over plain HTTP, so keep it at home.
+      es_ES: Para usarla desde fuera tienes que abrir el puerto UDP 51820 en tu módem. La primera visita te pide crear la cuenta de administrador; la página va por HTTP simple, así que úsala en casa.
+  index: /
+  port_map: '51821'
+  scheme: http
+  store_app_id: wg-easy
+  version: 15.5.0
+  website: https://wg-easy.github.io/wg-easy
+  repo: https://github.com/wg-easy/wg-easy
+  support: https://github.com/wg-easy/wg-easy/issues
+  docs: https://wg-easy.github.io/wg-easy

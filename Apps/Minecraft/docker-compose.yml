@@ -1,0 +1,70 @@
+name: minecraft
+services:
+  minecraft:
+    container_name: minecraft
+    image: itzg/minecraft-server:2026.12.1-java25
+    deploy:
+      resources:
+        reservations:
+          memory: 2048M
+    restart: unless-stopped
+    ports:
+    - target: 25565
+      published: '25565'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/data
+      target: /data
+    environment:
+      EULA: 'TRUE'
+      TYPE: VANILLA
+      MEMORY: 2G
+      UID: $PUID
+      GID: $PGID
+      TZ: $TZ
+      ONLINE_MODE: 'TRUE'
+    tty: true
+    stdin_open: true
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Minecraft/icon.png
+    x-casaos:
+      ports:
+      - container: '25565'
+        description:
+          en_US: Game port (Java Edition)
+          es_ES: Puerto del juego (Java Edition)
+x-casaos:
+  id: crewdeck.minecraft
+  architectures:
+  - amd64
+  - arm64
+  main: minecraft
+  author: itzg
+  category: Games
+  description:
+    en_US: A Minecraft Java Edition server for your family and friends. Vanilla by default; change TYPE to PAPER, FABRIC or FORGE for plugins and mods.
+    es_ES: Un servidor de Minecraft Java Edition para tu familia y amigos. Vanilla de inicio; cambia TYPE a PAPER, FABRIC o FORGE para plugins y mods.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Minecraft/icon.png
+  tagline:
+    en_US: Your own world, always on
+    es_ES: Tu propio mundo, siempre encendido
+  title:
+    en_US: Minecraft server
+    es_ES: Servidor de Minecraft
+  tips:
+    before_install:
+      en_US: 'Installing it means you accept the Minecraft EULA (https://aka.ms/MinecraftEULA). It is not a web page: in Minecraft add the server with this computer''s address. Give it at least 2 GB of
+        RAM (MEMORY).'
+      es_ES: 'Al instalarlo aceptas el EULA de Minecraft (https://aka.ms/MinecraftEULA). No es una página web: en Minecraft agrega el servidor con la dirección de este equipo. Dale por lo menos 2 GB de
+        RAM (MEMORY).'
+  index: /
+  port_map: ''
+  scheme: http
+  store_app_id: minecraft
+  version: 2026.12.1
+  website: https://docker-minecraft-server.readthedocs.io
+  repo: https://github.com/itzg/docker-minecraft-server
+  support: https://github.com/itzg/docker-minecraft-server/issues
+  docs: https://docker-minecraft-server.readthedocs.io

@@ -1,0 +1,68 @@
+name: zigbee2mqtt
+services:
+  zigbee2mqtt:
+    container_name: zigbee2mqtt
+    image: koenkk/zigbee2mqtt:2.14.4
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    restart: unless-stopped
+    ports:
+    - target: 8080
+      published: '8092'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/data
+      target: /app/data
+    - type: bind
+      source: /run/udev
+      target: /run/udev
+      read_only: true
+    environment:
+      TZ: $TZ
+    devices:
+    - /dev/ttyUSB0:/dev/ttyUSB0
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Zigbee2MQTT/icon.png
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.zigbee2mqtt
+  architectures:
+  - amd64
+  - arm64
+  main: zigbee2mqtt
+  author: Koenkk
+  category: Home Automation
+  description:
+    en_US: Use Zigbee lights, plugs and sensors of almost any brand with a USB Zigbee adapter, without their cloud. It sends everything to MQTT (Mosquitto) for Home Assistant or Node-RED.
+    es_ES: Usa focos, enchufes y sensores Zigbee de casi cualquier marca con un adaptador Zigbee USB, sin su nube. Manda todo a MQTT (Mosquitto) para Home Assistant o Node-RED.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Zigbee2MQTT/icon.png
+  tagline:
+    en_US: Zigbee devices without a brand hub
+    es_ES: Equipos Zigbee sin el hub de la marca
+  title:
+    en_US: Zigbee2MQTT
+    es_ES: Zigbee2MQTT
+  tips:
+    before_install:
+      en_US: Needs a USB Zigbee adapter plugged in. If yours is not /dev/ttyUSB0 (for example /dev/ttyACM0), change the device line before installing. On the first visit the setup page asks for the adapter
+        and the MQTT server.
+      es_ES: Necesita un adaptador Zigbee USB conectado. Si el tuyo no es /dev/ttyUSB0 (por ejemplo /dev/ttyACM0), cambia la línea del dispositivo antes de instalar. En la primera visita la página de configuración
+        pide el adaptador y el servidor MQTT.
+  index: /
+  port_map: '8092'
+  scheme: http
+  store_app_id: zigbee2mqtt
+  version: 2.14.4
+  website: https://www.zigbee2mqtt.io
+  repo: https://github.com/Koenkk/zigbee2mqtt
+  support: https://github.com/Koenkk/zigbee2mqtt/issues
+  docs: https://www.zigbee2mqtt.io

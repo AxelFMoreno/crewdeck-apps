@@ -1,0 +1,61 @@
+name: esphome
+services:
+  esphome:
+    container_name: esphome
+    image: ghcr.io/esphome/esphome:2026.12.2
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+    restart: unless-stopped
+    ports:
+    - target: 6052
+      published: '6052'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/config
+      target: /config
+    environment:
+      TZ: $TZ
+      ESPHOME_DASHBOARD_USE_PING: 'true'
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/ESPHome/icon.png
+    x-casaos:
+      ports:
+      - container: '6052'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.esphome
+  architectures:
+  - amd64
+  - arm64
+  main: esphome
+  author: ESPHome
+  category: Home Automation
+  description:
+    en_US: 'Program ESP32 and ESP8266 boards from the browser with simple YAML files: sensors, switches, lights and displays that work with Home Assistant.'
+    es_ES: 'Programa placas ESP32 y ESP8266 desde el navegador con archivos YAML sencillos: sensores, interruptores, luces y pantallas que funcionan con Home Assistant.'
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/ESPHome/icon.png
+  tagline:
+    en_US: Make your own smart sensors
+    es_ES: Haz tus propios sensores inteligentes
+  title:
+    en_US: ESPHome
+    es_ES: ESPHome
+  tips:
+    before_install:
+      en_US: 'The first flash of a board is done from the browser over USB (Chrome or Edge); after that it updates over Wi-Fi. The panel has no password: keep it at home or behind the Crewdeck gatekeeper.'
+      es_ES: 'La primera grabación de una placa se hace desde el navegador por USB (Chrome o Edge); después se actualiza por Wi-Fi. El panel no tiene contraseña: déjalo en casa o detrás del portero de Crewdeck.'
+  index: /
+  port_map: '6052'
+  scheme: http
+  store_app_id: esphome
+  version: 2026.12.2
+  website: https://esphome.io
+  repo: https://github.com/esphome/esphome
+  support: https://github.com/esphome/esphome/issues
+  docs: https://esphome.io

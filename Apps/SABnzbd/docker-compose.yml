@@ -1,0 +1,73 @@
+name: sabnzbd
+services:
+  sabnzbd:
+    container_name: sabnzbd
+    image: lscr.io/linuxserver/sabnzbd:5.2.0-ls289
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    restart: unless-stopped
+    ports:
+    - target: 8080
+      published: '8180'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/config
+      target: /config
+    - type: bind
+      source: /DATA/Downloads
+      target: /downloads
+    - type: bind
+      source: /DATA/Downloads/incomplete
+      target: /incomplete-downloads
+    environment:
+      PUID: $PUID
+      PGID: $PGID
+      TZ: $TZ
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/SABnzbd/icon.png
+    x-casaos:
+      ports:
+      - container: '8080'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+      volumes:
+      - container: /downloads
+        description:
+          en_US: Downloads folder
+          es_ES: Carpeta de descargas
+x-casaos:
+  id: crewdeck.sabnzbd
+  architectures:
+  - amd64
+  - arm64
+  main: sabnzbd
+  author: linuxserver.io
+  category: Downloader
+  description:
+    en_US: A Usenet (newsgroups) downloader that verifies, repairs and unpacks everything by itself. Works with Sonarr, Radarr and Lidarr.
+    es_ES: Un descargador de Usenet (grupos de noticias) que verifica, repara y descomprime todo solo. Funciona con Sonarr, Radarr y Lidarr.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/SABnzbd/icon.png
+  tagline:
+    en_US: Usenet downloads, automatic
+    es_ES: Descargas de Usenet, solas
+  title:
+    en_US: SABnzbd
+    es_ES: SABnzbd
+  tips:
+    before_install:
+      en_US: It needs a Usenet provider account. The first visit opens a setup wizard; set a login in Config → General.
+      es_ES: Necesita una cuenta de un proveedor de Usenet. La primera visita abre un asistente; pon usuario y contraseña en Config → General.
+  index: /
+  port_map: '8180'
+  scheme: http
+  store_app_id: sabnzbd
+  version: 5.2.0
+  website: https://sabnzbd.org
+  repo: https://github.com/sabnzbd/sabnzbd
+  support: https://github.com/sabnzbd/sabnzbd/issues
+  docs: https://sabnzbd.org

@@ -1,0 +1,61 @@
+name: node-red
+services:
+  node-red:
+    container_name: node-red
+    image: nodered/node-red:5.0.12
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    restart: unless-stopped
+    ports:
+    - target: 1880
+      published: '1880'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/data
+      target: /data
+    environment:
+      TZ: $TZ
+    user: 0:0
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/NodeRED/icon.png
+    x-casaos:
+      ports:
+      - container: '1880'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.node-red
+  architectures:
+  - amd64
+  - arm64
+  main: node-red
+  author: OpenJS Foundation
+  category: Home Automation
+  description:
+    en_US: 'Build automations by connecting blocks in the browser: devices, MQTT, Home Assistant, web services, Telegram, schedules… Thousands of extra nodes.'
+    es_ES: 'Crea automatizaciones uniendo bloques en el navegador: dispositivos, MQTT, Home Assistant, servicios web, Telegram, horarios… Con miles de nodos extra.'
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/NodeRED/icon.png
+  tagline:
+    en_US: Automations by connecting boxes
+    es_ES: Automatizaciones uniendo cajitas
+  title:
+    en_US: Node-RED
+    es_ES: Node-RED
+  tips:
+    before_install:
+      en_US: 'By default the editor has no password: add one in settings.js (adminAuth) in its data folder before opening it outside home.'
+      es_ES: 'De inicio el editor no tiene contraseña: añádela en settings.js (adminAuth) de su carpeta de datos antes de abrirlo fuera de casa.'
+  index: /
+  port_map: '1880'
+  scheme: http
+  store_app_id: node-red
+  version: 5.0.12
+  website: https://nodered.org
+  repo: https://github.com/node-red/node-red
+  support: https://github.com/node-red/node-red/issues
+  docs: https://nodered.org

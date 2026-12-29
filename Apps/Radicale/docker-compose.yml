@@ -1,0 +1,70 @@
+name: radicale
+services:
+  radicale:
+    container_name: radicale
+    image: tomsquest/docker-radicale:3.9.4.0
+    deploy:
+      resources:
+        reservations:
+          memory: 32M
+    restart: unless-stopped
+    ports:
+    - target: 5232
+      published: '5232'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/data
+      target: /data
+    environment:
+      TZ: $TZ
+      UID: $PUID
+      GID: $PGID
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - '[ -f /data/usuarios ] || touch /data/usuarios; exec /usr/local/bin/docker-entrypoint.sh /venv/bin/radicale --config /config/config --auth-type htpasswd --auth-htpasswd-filename /data/usuarios --auth-htpasswd-encryption
+      autodetect'
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Radicale/icon.png
+    x-casaos:
+      ports:
+      - container: '5232'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+x-casaos:
+  id: crewdeck.radicale
+  architectures:
+  - amd64
+  - arm64
+  main: radicale
+  author: Kozea
+  category: Productivity
+  description:
+    en_US: 'A small CalDAV and CardDAV server: sync calendars, tasks and contacts with Android (DAVx⁵), iPhone, Thunderbird and more, without Google or iCloud.'
+    es_ES: 'Un servidor CalDAV y CardDAV pequeño: sincroniza calendarios, tareas y contactos con Android (DAVx⁵), iPhone, Thunderbird y más, sin Google ni iCloud.'
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Radicale/icon.png
+  tagline:
+    en_US: Your own calendar and contacts
+    es_ES: Tu propio calendario y contactos
+  title:
+    en_US: Radicale
+    es_ES: Radicale
+  tips:
+    before_install:
+      en_US: It asks for a user and password. Create a text file named «usuarios» in its data folder (/DATA/AppData/radicale/data) with one line per person, name:password (for example ana:a-long-password).
+        Then add the account in DAVx⁵ or on the iPhone with this computer's address and port 5232.
+      es_ES: Pide usuario y contraseña. Crea un archivo de texto llamado «usuarios» en su carpeta de datos (/DATA/AppData/radicale/data) con una línea por persona, nombre:contraseña (por ejemplo ana:una-contraseña-larga).
+        Luego agrega la cuenta en DAVx⁵ o en el iPhone con la dirección de este equipo y el puerto 5232.
+  index: /
+  port_map: '5232'
+  scheme: http
+  store_app_id: radicale
+  version: 3.9.4
+  website: https://radicale.org
+  repo: https://github.com/Kozea/Radicale
+  support: https://github.com/Kozea/Radicale/issues
+  docs: https://radicale.org

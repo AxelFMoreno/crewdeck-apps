@@ -1,0 +1,78 @@
+name: nginx-proxy-manager
+services:
+  nginx-proxy-manager:
+    container_name: nginx-proxy-manager
+    image: jc21/nginx-proxy-manager:2.17.1
+    deploy:
+      resources:
+        reservations:
+          memory: 128M
+    restart: unless-stopped
+    ports:
+    - target: 80
+      published: '80'
+      protocol: tcp
+    - target: 443
+      published: '443'
+      protocol: tcp
+    - target: 81
+      published: '81'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/data
+      target: /data
+    - type: bind
+      source: /DATA/AppData/$AppID/letsencrypt
+      target: /etc/letsencrypt
+    environment:
+      TZ: $TZ
+      DISABLE_IPV6: 'true'
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/NginxProxyManager/icon.png
+    x-casaos:
+      ports:
+      - container: '81'
+        description:
+          en_US: Admin page
+          es_ES: Página de administración
+      - container: '80'
+        description:
+          en_US: HTTP for your sites
+          es_ES: HTTP de tus sitios
+      - container: '443'
+        description:
+          en_US: HTTPS for your sites
+          es_ES: HTTPS de tus sitios
+x-casaos:
+  id: crewdeck.nginx-proxy-manager
+  architectures:
+  - amd64
+  - arm64
+  main: nginx-proxy-manager
+  author: jc21
+  category: Network
+  description:
+    en_US: 'Point your domains to your apps with free Let''s Encrypt certificates, all from a simple web page. For advanced users: Crewdeck already gives outside access with its tunnel.'
+    es_ES: 'Apunta tus dominios a tus apps con certificados gratis de Let''s Encrypt, todo desde una página sencilla. Para usuarios avanzados: Crewdeck ya da acceso desde fuera con su túnel.'
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/NginxProxyManager/icon.png
+  tagline:
+    en_US: Your domains with HTTPS, easily
+    es_ES: Tus dominios con HTTPS, fácil
+  title:
+    en_US: Nginx Proxy Manager
+    es_ES: Nginx Proxy Manager
+  tips:
+    before_install:
+      en_US: It needs ports 80 and 443 free on this computer. On the first visit (port 81) it asks you to create the administrator account.
+      es_ES: Necesita libres los puertos 80 y 443 de este equipo. En la primera visita (puerto 81) te pide crear la cuenta de administrador.
+  index: /
+  port_map: '81'
+  scheme: http
+  store_app_id: nginx-proxy-manager
+  version: 2.17.1
+  website: https://nginxproxymanager.com
+  repo: https://github.com/NginxProxyManager/nginx-proxy-manager
+  support: https://github.com/NginxProxyManager/nginx-proxy-manager/issues
+  docs: https://nginxproxymanager.com

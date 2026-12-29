@@ -1,0 +1,74 @@
+name: plex
+services:
+  plex:
+    container_name: plex
+    image: plexinc/pms-docker:1.43.6.11212-fa660d0cd
+    deploy:
+      resources:
+        reservations:
+          memory: 512M
+    restart: unless-stopped
+    ports:
+    - target: 32400
+      published: '32400'
+      protocol: tcp
+    volumes:
+    - type: bind
+      source: /DATA/AppData/$AppID/config
+      target: /config
+    - type: bind
+      source: /DATA/AppData/$AppID/transcode
+      target: /transcode
+    - type: bind
+      source: /DATA/Media
+      target: /data
+    environment:
+      TZ: $TZ
+      PLEX_UID: $PUID
+      PLEX_GID: $PGID
+      PLEX_CLAIM: ''
+    network_mode: bridge
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Plex/icon.png
+    x-casaos:
+      ports:
+      - container: '32400'
+        description:
+          en_US: Web interface
+          es_ES: Interfaz web
+      volumes:
+      - container: /data
+        description:
+          en_US: Media library
+          es_ES: Biblioteca multimedia
+x-casaos:
+  id: crewdeck.plex
+  architectures:
+  - amd64
+  - arm64
+  main: plex
+  author: Plex Inc.
+  category: Media
+  description:
+    en_US: Organizes your movies, series, music and photos with covers and information, and streams them to TVs, phones and consoles with the Plex apps.
+    es_ES: Ordena tus películas, series, música y fotos con portadas e información, y las transmite a teles, teléfonos y consolas con las apps de Plex.
+  icon: https://cdn.jsdelivr.net/gh/AxelFMoreno/crewdeck-apps@main/Apps/Plex/icon.png
+  tagline:
+    en_US: Your movies and series, on every screen
+    es_ES: Tus películas y series, en cada pantalla
+  title:
+    en_US: Plex Media Server
+    es_ES: Plex Media Server
+  tips:
+    before_install:
+      en_US: It needs a free Plex account. To link the server, paste in PLEX_CLAIM the code from https://plex.tv/claim (valid 4 minutes) before installing, then open /web.
+      es_ES: Necesita una cuenta gratis de Plex. Para vincular el servidor, pega en PLEX_CLAIM el código de https://plex.tv/claim (dura 4 minutos) antes de instalar y luego abre /web.
+  index: /web
+  port_map: '32400'
+  scheme: http
+  store_app_id: plex
+  version: 1.43.6
+  website: https://www.plex.tv
+  repo: https://github.com/plexinc/pms-docker
+  support: https://github.com/plexinc/pms-docker/issues
+  docs: https://www.plex.tv
